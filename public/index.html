@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motion Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --font-display: 'Bricolage Grotesque', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    body {
+      margin: 0;
+      background-color: #F2F1EC;
+      background-image:
+        radial-gradient(ellipse 75% 40% at 50% -8%, rgba(168, 230, 207, 0.36) 0%, rgba(168, 230, 207, 0) 68%),
+        radial-gradient(circle at 88% 12%, rgba(210, 242, 230, 0.3) 0%, rgba(242, 241, 236, 0) 42%);
+      color: #1A1D1B;
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .font-mono-tech {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .micro-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6B6E6C;
+    }
+
+    /* Keyframes */
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes alertIn {
+      from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shimmerFlow {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .anim-panel { animation: panelIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-alert { animation: alertIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-modal { animation: modalIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .dot-pulse  { animation: pulseSoft 2.4s ease-in-out infinite; }
+
+    /* Ceramic Tactile Surfaces */
+    .surface-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF9F5 100%);
+      border: 1px solid #E2E0D9;
+      box-shadow:
+        0 1.5px 0 rgba(255, 255, 255, 1) inset,
+        0 8px 24px rgba(26, 29, 27, 0.045),
+        0 1px 2px rgba(26, 29, 27, 0.04);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .surface-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: #C4DDD3;
+      box-shadow:
+        0 1.5px 0 rgba(255, 255, 255, 1) inset,
+        0 14px 30px rgba(26, 29, 27, 0.065),
+        0 2px 6px rgba(45, 118, 92, 0.06);
+    }
+
+    .surface-elevated {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBFAF7 100%);
+      border: 1px solid #DDDAD2;
+      box-shadow:
+        0 1.5px 0 rgba(255, 255, 255, 1) inset,
+        0 20px 44px rgba(26, 29, 27, 0.085),
+        0 4px 10px rgba(26, 29, 27, 0.04);
+    }
+
+    /* Double-Rim Recessed Track */
+    .recessed-track {
+      background: linear-gradient(180deg, #DFDED8 0%, #E8E7E1 100%);
+      border: 1px solid #D3D1CA;
+      box-shadow:
+        0 2px 6px rgba(26, 29, 27, 0.08) inset,
+        0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Double-Rim Ceramic Recessed Input */
+    .recessed-shell {
+      background: linear-gradient(180deg, #E2E1DB 0%, #ECEBE6 100%);
+      padding: 3px;
+      border-radius: 9999px;
+      border: 1px solid #D7D5CE;
+      box-shadow:
+        0 2px 5px rgba(26, 29, 27, 0.07) inset,
+        0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .recessed-shell:focus-within {
+      border-color: #79E9BE;
+      box-shadow:
+        0 0 0 4px rgba(121, 233, 190, 0.3),
+        0 2px 4px rgba(26, 29, 27, 0.05) inset;
+    }
+    .recessed-inner {
+      background: #F4F3EF;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: #1A1D1B;
+      width: 100%;
+      outline: none;
+      transition: background 0.18s ease;
+    }
+    .recessed-inner:focus { background: #FFFFFF; }
+
+    select.recessed-inner {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235F6360' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 38px;
+    }
+
+    /* Dropzone */
+    .dropzone-tactile {
+      background: linear-gradient(180deg, #EBEAE5 0%, #F1F0EB 100%);
+      border: 1.5px dashed #CAC8C0;
+      box-shadow: 0 2px 6px rgba(26, 29, 27, 0.05) inset;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dropzone-tactile:hover,
+    .dropzone-tactile.drag-active {
+      background: linear-gradient(135deg, rgba(194, 244, 225, 0.32) 0%, rgba(250, 249, 245, 0.96) 100%);
+      border-color: #74E4B9;
+      box-shadow:
+        0 0 0 4px rgba(116, 228, 185, 0.22),
+        0 2px 6px rgba(26, 29, 27, 0.03) inset;
+    }
+    .dropzone-tactile:hover .drop-icon,
+    .dropzone-tactile.drag-active .drop-icon {
+      transform: translateY(-4px) scale(1.06);
+      border-color: #96D8BE;
+      color: #14523E;
+    }
+
+    /* Sliding Segmented Pill */
+    .seg-nav {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .seg-slider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #C6F6E4 0%, #99E2C5 60%, #83DAB8 100%);
+      border: 1px solid #7CCFB0;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.85) inset,
+        0 3px 10px rgba(45, 118, 92, 0.16);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+    .seg-btn { position: relative; z-index: 2; transition: color 0.2s ease; }
+
+    /* Tactile Buttons */
+    .btn-mint {
+      background: linear-gradient(135deg, #C6F6E4 0%, #9EE4C8 55%, #82D9B7 100%);
+      color: #12241D;
+      border: 1px solid #7ACDA9;
+      box-shadow:
+        0 1.5px 0 rgba(255, 255, 255, 0.82) inset,
+        0 5px 14px rgba(45, 118, 92, 0.18),
+        0 1px 2px rgba(26, 29, 27, 0.08);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-mint:hover {
+      background: linear-gradient(135deg, #D1F9EA 0%, #93E1C2 55%, #73D2AE 100%);
+      transform: translateY(-2px);
+      box-shadow:
+        0 1.5px 0 rgba(255, 255, 255, 0.9) inset,
+        0 9px 20px rgba(45, 118, 92, 0.24),
+        0 2px 4px rgba(26, 29, 27, 0.08);
+    }
+    .btn-mint:active { transform: translateY(0px) scale(0.97); }
+
+    .btn-neutral {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F2F1EC 100%);
+      color: #2B2E2C;
+      border: 1px solid #DBD9D2;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.95) inset,
+        0 2px 5px rgba(26, 29, 27, 0.045);
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-neutral:hover {
+      background: #FFFFFF;
+      border-color: #C2C0B8;
+      transform: translateY(-1.5px);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 1) inset,
+        0 6px 14px rgba(26, 29, 27, 0.075);
+    }
+    .btn-neutral:active { transform: translateY(0px) scale(0.96); }
+
+    /* Minimalist Circular Icon Buttons */
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .btn-icon svg { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .btn-icon.icon-spin:hover svg { transform: rotate(180deg); }
+    .btn-icon.icon-down:hover svg { transform: translateY(1.5px); }
+    .btn-icon.icon-play:hover svg { transform: translateX(1px) scale(1.1); }
+    .btn-icon.icon-pop:hover svg  { transform: scale(1.12); }
+
+    .btn-icon[data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: #1A1D1B;
+      color: #FAF9F5;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 12px rgba(26, 29, 27, 0.18);
+      z-index: 60;
+    }
+    .btn-icon[data-tip]:hover::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .progress-mint {
+      background: linear-gradient(90deg, #A4E5CC 0%, #5FD6AF 50%, #A4E5CC 100%);
+      background-size: 200% 100%;
+      animation: shimmerFlow 2.4s ease infinite;
+    }
+
+    .chip-mint {
+      background: linear-gradient(135deg, #D6F6E9 0%, #BBEBD8 100%);
+      color: #143D2F;
+      border: 1px solid #94D6BC;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+    }
+    .chip-amber {
+      background: linear-gradient(135deg, #F8E8B3 0%, #F1DB92 100%);
+      color: #4D3A08;
+      border: 1px solid #E2C56E;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) inset;
+    }
+    .chip-neutral {
+      background: #E8E7E1;
+      color: #555856;
+      border: 1px solid #D7D5CE;
+    }
+
+    .alert-success {
+      background: linear-gradient(135deg, #C2F4E1 0%, #A1E5CB 100%);
+      color: #143B2E;
+      border: 1px solid #84D3B5;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset, 0 6px 16px rgba(26,29,27,0.06);
+    }
+    .alert-warning {
+      background: linear-gradient(135deg, #F8E8B3 0%, #EDD486 100%);
+      color: #4D3A08;
+      border: 1px solid #DEC16B;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset, 0 6px 16px rgba(26,29,27,0.06);
+    }
+    .alert-error {
+      background: linear-gradient(135deg, #F6B3B3 0%, #ED9595 100%);
+      color: #521616;
+      border: 1px solid #DD7E7E;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 6px 16px rgba(26,29,27,0.06);
+    }
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #CFCBC2; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Minimalist Header -->
+  <header class="w-full max-w-4xl mx-auto px-6 pt-9 pb-7 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5">
+      <div class="w-10 h-10 rounded-2xl btn-mint flex items-center justify-center font-display text-lg select-none">
+        M
+      </div>
+      <div>
+        <h1 class="font-display text-[21px] text-[#1A1D1B]">Motion Studio</h1>
+        <p class="micro-label mt-0.5">LOKAL · PORT 3000</p>
+      </div>
+    </div>
+
+    <!-- True Sliding Segmented Control -->
+    <nav id="segNav" class="recessed-track seg-nav rounded-full p-1 text-xs font-medium">
+      <div id="segSlider" class="seg-slider"></div>
+      <button id="nav-studio" onclick="switchTab('studio')" class="seg-btn rounded-full px-5 py-2 text-[#12241D]">
+        Studio
+      </button>
+      <button id="nav-queue" onclick="switchTab('queue')" class="seg-btn rounded-full px-5 py-2 text-[#5F6360] flex items-center gap-1.5">
+        <span>Antrean</span>
+        <span id="navQueueBadge" class="font-mono-tech text-[10px] bg-white/75 text-[#1A1D1B] px-1.5 py-0.5 rounded-full">0</span>
+      </button>
+      <button id="nav-library" onclick="switchTab('library')" class="seg-btn rounded-full px-5 py-2 text-[#5F6360] flex items-center gap-1.5">
+        <span>Hasil</span>
+        <span id="navLibraryBadge" class="font-mono-tech text-[10px] bg-white/75 text-[#1A1D1B] px-1.5 py-0.5 rounded-full">0</span>
+      </button>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <span class="chip-mint rounded-full px-3 py-1.5 text-[11px] font-mono-tech font-medium flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#1C7C5B] dot-pulse"></span>
+        AKTIF
+      </span>
+      <button onclick="openPromptModal()" data-tip="Template Prompt AI" aria-label="Template Prompt AI" class="btn-neutral btn-icon icon-pop">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Tactile Alert Bar -->
+  <div id="alertContainer" class="w-full max-w-3xl mx-auto px-6 mb-5 hidden">
+    <div id="alertBox" class="alert-success rounded-full px-5 py-3 flex items-center justify-between text-xs font-medium">
+      <div class="flex items-center gap-2.5">
+        <span id="alertIcon" class="font-bold">✓</span>
+        <span id="alertText"></span>
+      </div>
+      <button onclick="hideAlert()" aria-label="Tutup notifikasi" class="opacity-65 hover:opacity-100 px-1.5 cursor-pointer">✕</button>
+    </div>
+  </div>
+
+  <!-- Compact Live Render Strip (Visible on Studio/Library tabs when rendering) -->
+  <div id="miniRenderBar" onclick="switchTab('queue')" class="w-full max-w-3xl mx-auto px-6 mb-5 hidden cursor-pointer">
+    <div class="surface-card rounded-full px-5 py-2.5 flex items-center justify-between gap-4 hover:border-[#96D8BE]">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="w-2 h-2 rounded-full bg-[#24A478] dot-pulse shrink-0"></span>
+        <span id="miniRenderName" class="text-xs font-mono-tech font-medium text-[#1A1D1B] truncate">Merender...</span>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="w-28 recessed-track rounded-full h-2 p-0.5 overflow-hidden hidden sm:block">
+          <div id="miniRenderProgress" class="h-full rounded-full progress-mint w-0 transition-all duration-300"></div>
+        </div>
+        <span id="miniRenderPct" class="text-xs font-mono-tech font-semibold text-[#143D2F]">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Focused Container -->
+  <main class="w-full max-w-3xl mx-auto px-6 pb-16 flex-1">
+
+    <!-- TAB 1: STUDIO -->
+    <section id="tab-studio" class="anim-panel space-y-6">
+
+      <!-- State A: Hero Dropzone -->
+      <div id="heroDropzone" class="surface-card rounded-[26px] p-8 md:p-10">
+        <div class="flex items-start justify-between gap-4 mb-6">
+          <div>
+            <span class="micro-label">01 / INGEST</span>
+            <h2 class="font-display text-[26px] text-[#1A1D1B] mt-1">Mulai Proyek Baru</h2>
+            <p class="text-xs text-[#6E716F] mt-1.5">Unggah arsip .zip Remotion atau HTML Canvas untuk dirender secara lokal.</p>
+          </div>
+          <span class="chip-neutral rounded-full px-3 py-1 text-[10.5px] font-mono-tech shrink-0">AUTO-DETECT</span>
+        </div>
+
+        <input type="file" id="fileInput" accept=".zip" class="hidden" />
+        <div id="dropZone" class="dropzone-tactile rounded-[20px] py-14 px-8 text-center cursor-pointer">
+          <div id="dropZoneContent">
+            <div class="drop-icon w-12 h-12 rounded-2xl surface-card mx-auto mb-4 flex items-center justify-center text-[#1A1D1B]">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+            </div>
+            <p class="text-sm font-medium text-[#1A1D1B]">Tarik file <span class="font-mono-tech font-semibold">.zip</span> ke sini, atau klik untuk memilih</p>
+            <p class="text-xs text-[#6E716F] mt-1.5">Mendukung Remotion (Root.tsx) &amp; HTML Canvas (index.html + mix.py)</p>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-[#ECEBE6] flex flex-wrap items-center justify-between gap-3">
+          <span class="micro-label">SAMPEL CEPAT</span>
+          <div class="flex items-center gap-2">
+            <button onclick="renderSample('Sample2D')" class="btn-neutral rounded-full px-4 py-1.5 text-xs font-medium cursor-pointer">
+              2D Tipografi
+            </button>
+            <button onclick="renderSample('Sample3D')" class="btn-neutral rounded-full px-4 py-1.5 text-xs font-medium cursor-pointer">
+              3D Three.js
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- State B: Compact File Bar + Elevated Config Card -->
+      <div id="loadedState" class="hidden space-y-5 anim-panel">
+        <!-- Compact File Bar -->
+        <div class="surface-card rounded-full pl-5 pr-2 py-2 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-[#24A478] shrink-0"></span>
+            <span id="uploadedFileName" class="text-xs font-semibold font-mono-tech text-[#1A1D1B] truncate">project.zip</span>
+            <span id="engineBadge" class="chip-mint rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0"></span>
+            <span id="audioChipHeader" class="chip-neutral rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0 hidden sm:inline"></span>
+          </div>
+          <button onclick="resetProject()" data-tip="Ganti File ZIP" aria-label="Ganti File ZIP" class="btn-neutral btn-icon icon-pop shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Elevated Config Card -->
+        <div class="surface-elevated rounded-[26px] p-8 space-y-7">
+          <div>
+            <span class="micro-label">02 / KONFIGURASI</span>
+            <h2 class="font-display text-[22px] text-[#1A1D1B] mt-1">Pengaturan Render</h2>
+            <p id="projectMetaText" class="text-xs text-[#6E716F] font-mono-tech mt-1"></p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Remotion Composition Select -->
+            <div id="remotionInputs" class="md:col-span-2 hidden">
+              <label class="micro-label block mb-2 pl-1">KOMPOSISI REMOTION</label>
+              <div class="recessed-shell">
+                <select id="compositionSelect" class="recessed-inner px-4 py-2.5 text-sm cursor-pointer"></select>
+              </div>
+            </div>
+
+            <!-- Output Name -->
+            <div>
+              <label class="micro-label block mb-2 pl-1">NAMA FILE OUTPUT</label>
+              <div class="recessed-shell">
+                <input type="text" id="outputNameInput" placeholder="video_output" class="recessed-inner px-4 py-2.5 text-sm font-mono-tech" />
+              </div>
+            </div>
+
+            <!-- Quality CRF -->
+            <div>
+              <label class="micro-label block mb-2 pl-1">KUALITAS (CRF)</label>
+              <div class="recessed-shell">
+                <select id="crfSelect" class="recessed-inner px-4 py-2.5 text-sm cursor-pointer">
+                  <option value="18" selected>18 · Kualitas Tinggi</option>
+                  <option value="22">22 · Seimbang</option>
+                  <option value="26">26 · Cepat (Draft)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- HTML Canvas Frame Count -->
+            <div id="htmlFramesWrap" class="hidden">
+              <label class="micro-label block mb-2 pl-1">JUMLAH FRAME</label>
+              <div class="recessed-shell">
+                <input type="number" id="htmlEndFrame" class="recessed-inner px-4 py-2.5 text-sm font-mono-tech" />
+              </div>
+            </div>
+
+            <!-- Audio Track Upload -->
+            <div id="audioFieldWrap">
+              <label class="micro-label block mb-2 pl-1">TREK AUDIO</label>
+              <input type="file" id="audioFileInput" accept=".mp3,.wav,.m4a,.aac" class="hidden" />
+              <div class="recessed-shell flex items-center">
+                <div class="recessed-inner pl-4 pr-1 py-1 flex items-center justify-between gap-2">
+                  <span id="audioFileNameText" class="text-xs font-mono-tech text-[#555856] truncate">Tanpa audio</span>
+                  <button onclick="document.getElementById('audioFileInput').click()" data-tip="Pilih / Ganti Audio" aria-label="Pilih / Ganti Audio" class="btn-neutral btn-icon icon-pop shrink-0">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#ECEBE6] flex items-center justify-between gap-4">
+            <span id="outputDirText" class="text-xs text-[#6E716F] font-mono-tech truncate">D:\motion-render-studio\out</span>
+            <button onclick="startRenderJob()" class="btn-mint rounded-full px-8 py-3 text-sm font-semibold flex items-center gap-2 shrink-0 cursor-pointer">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>Mulai Render</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TAB 2: ANTREAN -->
+    <section id="tab-queue" class="hidden space-y-6">
+      <!-- Active Render Card -->
+      <div id="activeJobBox" class="hidden surface-elevated rounded-[26px] p-8 space-y-5">
+        <div class="flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <span class="chip-mint rounded-full px-3 py-1 text-[10.5px] font-mono-tech font-semibold">RENDERING</span>
+            <h3 id="activeJobTitle" class="font-display text-[22px] text-[#1A1D1B] mt-2.5 truncate">video.mp4</h3>
+          </div>
+          <div class="text-right shrink-0">
+            <div id="activeJobPercent" class="text-3xl font-semibold font-mono-tech tracking-tight text-[#1A1D1B]">0%</div>
+            <div id="activeFramesText" class="text-xs text-[#6E716F] font-mono-tech mt-0.5">0 / 0 frames</div>
+          </div>
+        </div>
+
+        <div class="recessed-track rounded-full h-3.5 p-0.5 overflow-hidden">
+          <div id="activeProgressBar" class="h-full rounded-full progress-mint w-0 transition-all duration-300"></div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs font-mono-tech text-[#6E716F]">
+          <span id="activeEngineText">ENGINE: REMOTION</span>
+          <span id="activeAudioText">AUDIO: —</span>
+        </div>
+      </div>
+
+      <!-- Empty Queue State -->
+      <div id="emptyQueueBox" class="surface-card rounded-[26px] p-12 text-center">
+        <p class="font-display text-lg text-[#1A1D1B]">Antrean Kosong</p>
+        <p class="text-xs text-[#6E716F] mt-1.5">Unggah proyek di tab Studio untuk memulai render baru.</p>
+      </div>
+
+      <!-- Queued List -->
+      <div id="queueListWrap" class="hidden surface-card rounded-[24px] p-7">
+        <span class="micro-label block mb-4">BERIKUTNYA</span>
+        <div id="queueList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HASIL VIDEO -->
+    <section id="tab-library" class="hidden space-y-5">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <span class="micro-label">OUTPUT LOKAL</span>
+          <h2 class="font-display text-[22px] text-[#1A1D1B] mt-0.5">Video Selesai</h2>
+        </div>
+        <button onclick="loadFinishedVideos(true)" data-tip="Muat Ulang" aria-label="Muat Ulang" class="btn-neutral btn-icon icon-spin">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="finishedList" class="space-y-3.5">
+        <div class="surface-card rounded-[24px] p-10 text-center text-xs text-[#6E716F]">
+          Belum ada file video.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Inline Video Preview Modal -->
+  <div id="videoModal" class="fixed inset-0 bg-[#1A1D1B]/35 backdrop-blur-[4px] z-50 hidden flex items-center justify-center p-6">
+    <div class="surface-elevated anim-modal rounded-[26px] max-w-2xl w-full p-6 space-y-4">
+      <div class="flex items-center justify-between gap-4">
+        <span id="videoModalTitle" class="text-sm font-semibold font-mono-tech text-[#1A1D1B] truncate">preview.mp4</span>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="videoModalDownload" href="#" download class="btn-mint btn-icon icon-down" data-tip="Unduh MP4" aria-label="Unduh MP4">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          </a>
+          <button onclick="closeVideoModal()" data-tip="Tutup" aria-label="Tutup" class="btn-neutral btn-icon icon-pop">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="recessed-track rounded-2xl overflow-hidden bg-[#141615] flex items-center justify-center">
+        <video id="videoModalPlayer" controls class="w-full max-h-[68vh] outline-none"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prompt Template Modal -->
+  <div id="promptModal" class="fixed inset-0 bg-[#1A1D1B]/35 backdrop-blur-[4px] z-50 hidden flex items-center justify-center p-6">
+    <div class="surface-elevated anim-modal rounded-[26px] max-w-2xl w-full p-8 space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="micro-label">PROMPT LIBRARY</span>
+          <h3 class="font-display text-[22px] text-[#1A1D1B] mt-0.5">Template Prompt AI</h3>
+        </div>
+        <button onclick="closePromptModal()" data-tip="Tutup" aria-label="Tutup" class="btn-neutral btn-icon icon-pop">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="border-b-2 border-[#E6E5E0] flex flex-wrap items-center gap-5 text-xs font-medium">
+        <button id="ptab-remotion_id" onclick="selectPromptTab('remotion_id')" class="pb-3 -mb-[2px] border-b-2 border-[#74E4B9] text-[#1A1D1B] transition cursor-pointer">Remotion (ID)</button>
+        <button id="ptab-remotion_en" onclick="selectPromptTab('remotion_en')" class="pb-3 -mb-[2px] border-b-2 border-transparent text-[#6E716F] hover:text-[#1A1D1B] transition cursor-pointer">Remotion (EN)</button>
+        <button id="ptab-html_id" onclick="selectPromptTab('html_id')" class="pb-3 -mb-[2px] border-b-2 border-transparent text-[#6E716F] hover:text-[#1A1D1B] transition cursor-pointer">HTML Canvas (ID)</button>
+        <button id="ptab-html_en" onclick="selectPromptTab('html_en')" class="pb-3 -mb-[2px] border-b-2 border-transparent text-[#6E716F] hover:text-[#1A1D1B] transition cursor-pointer">HTML Canvas (EN)</button>
+      </div>
+
+      <div class="relative">
+        <pre id="promptCode" class="recessed-track custom-scroll rounded-2xl p-5 pr-14 text-xs font-mono-tech text-[#2B2E2C] whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto"></pre>
+        <button id="copyIconBtn" onclick="copyPrompt()" data-tip="Salin Prompt" aria-label="Salin Prompt" class="btn-mint btn-icon icon-pop absolute top-3 right-3">
+          <svg id="copySvg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentTab = 'studio';
+    let currentUpload = null;
+    let selectedAudioPath = null;
+    let isActiveRendering = false;
+    let alertTimer = null;
+
+    // --- Sliding Segmented Tabs ---
+    function moveSlider(tab) {
+      const btn = document.getElementById('nav-' + tab);
+      const slider = document.getElementById('segSlider');
+      if (!btn || !slider) return;
+      slider.style.width = btn.offsetWidth + 'px';
+      slider.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      moveSlider(tab);
+      ['studio', 'queue', 'library'].forEach(t => {
+        const panel = document.getElementById('tab-' + t);
+        panel.classList.toggle('hidden', t !== tab);
+        if (t === tab) {
+          panel.classList.remove('anim-panel');
+          void panel.offsetWidth;
+          panel.classList.add('anim-panel');
+        }
+        const btn = document.getElementById('nav-' + t);
+        btn.classList.toggle('text-[#12241D]', t === tab);
+        btn.classList.toggle('text-[#5F6360]', t !== tab);
+      });
+      syncMiniRenderBar();
+      if (tab === 'library') loadFinishedVideos();
+    }
+
+    function syncMiniRenderBar() {
+      const bar = document.getElementById('miniRenderBar');
+      bar.classList.toggle('hidden', !isActiveRendering || currentTab === 'queue');
+    }
+
+    // --- Tactile Alert System ---
+    function showAlert(type, text) {
+      const wrap = document.getElementById('alertContainer');
+      const box = document.getElementById('alertBox');
+      const icon = document.getElementById('alertIcon');
+      const txt = document.getElementById('alertText');
+
+      box.className = 'anim-alert rounded-full px-5 py-3 flex items-center justify-between text-xs font-medium ';
+      if (type === 'error') { box.className += 'alert-error'; icon.innerText = '✕'; }
+      else if (type === 'warning') { box.className += 'alert-warning'; icon.innerText = '!'; }
+      else { box.className += 'alert-success'; icon.innerText = '✓'; }
+
+      txt.innerText = text;
+      wrap.classList.remove('hidden');
+
+      if (alertTimer) clearTimeout(alertTimer);
+      alertTimer = setTimeout(hideAlert, 5500);
+    }
+
+    function hideAlert() {
+      document.getElementById('alertContainer').classList.add('hidden');
+    }
+
+    // --- SSE Live Events ---
+    const evtSource = new EventSource('/api/events');
+
+    evtSource.addEventListener('queue', (e) => {
+      const data = JSON.parse(e.data);
+      updateQueueUI(data.queue, data.activeJob);
+      if (data.outputDir) document.getElementById('outputDirText').innerText = data.outputDir;
+    });
+
+    evtSource.addEventListener('job_started', (e) => {
+      showActiveJob(JSON.parse(e.data));
+    });
+
+    evtSource.addEventListener('job_progress', (e) => {
+      updateActiveProgress(JSON.parse(e.data));
+    });
+
+    evtSource.addEventListener('job_completed', (e) => {
+      const job = JSON.parse(e.data);
+      hideActiveJob();
+      loadFinishedVideos();
+      showAlert('success', `Render selesai: ${job.outputName}`);
+    });
+
+    evtSource.addEventListener('job_failed', (e) => {
+      const job = JSON.parse(e.data);
+      hideActiveJob();
+      showAlert('error', 'Render gagal: ' + job.error);
+    });
+
+    function updateQueueUI(queue, activeJob) {
+      const badge = document.getElementById('navQueueBadge');
+      const queueList = document.getElementById('queueList');
+      const queueListWrap = document.getElementById('queueListWrap');
+      const emptyBox = document.getElementById('emptyQueueBox');
+
+      const total = (queue ? queue.length : 0) + (activeJob ? 1 : 0);
+      badge.innerText = total;
+      setTimeout(() => moveSlider(currentTab), 30);
+
+      if (activeJob) {
+        showActiveJob(activeJob);
+        emptyBox.classList.add('hidden');
+      } else {
+        hideActiveJob();
+        emptyBox.classList.toggle('hidden', queue && queue.length > 0);
+      }
+
+      queueList.innerHTML = '';
+      if (queue && queue.length > 0) {
+        queueListWrap.classList.remove('hidden');
+        queue.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'recessed-track rounded-2xl px-5 py-4 flex items-center justify-between gap-4';
+          const audioLabel = item.audioPath ? 'Audio Aktif' : 'Tanpa Audio';
+          el.innerHTML = `
+            <div class="min-w-0">
+              <p class="text-sm font-medium font-mono-tech text-[#1A1D1B] truncate">${item.outputName}</p>
+              <p class="text-xs text-[#6E716F] mt-0.5">${item.engine === 'html_canvas' ? 'HTML Canvas' : 'Remotion'} · ${audioLabel}</p>
+            </div>
+            <span class="chip-neutral rounded-full px-3 py-1 text-[10.5px] font-mono-tech shrink-0">ANTRE</span>
+          `;
+          queueList.appendChild(el);
+        });
+      } else {
+        queueListWrap.classList.add('hidden');
+      }
+    }
+
+    function showActiveJob(job) {
+      isActiveRendering = true;
+      document.getElementById('activeJobBox').classList.remove('hidden');
+      document.getElementById('emptyQueueBox').classList.add('hidden');
+      document.getElementById('activeJobTitle').innerText = job.outputName || job.compositionId;
+      document.getElementById('activeEngineText').innerText = `ENGINE: ${job.engine === 'html_canvas' ? 'HTML CANVAS' : 'REMOTION'}`;
+      document.getElementById('activeAudioText').innerText = job.audioPath ? 'AUDIO: AKTIF' : 'AUDIO: MUTE';
+      document.getElementById('miniRenderName').innerText = job.outputName || job.compositionId;
+      updateActiveProgress(job);
+      syncMiniRenderBar();
+    }
+
+    function updateActiveProgress(job) {
+      const pct = job.progress || 0;
+      document.getElementById('activeJobPercent').innerText = `${pct}%`;
+      document.getElementById('activeProgressBar').style.width = `${pct}%`;
+      document.getElementById('miniRenderPct').innerText = `${pct}%`;
+      document.getElementById('miniRenderProgress').style.width = `${pct}%`;
+      if (job.totalFrames) {
+        document.getElementById('activeFramesText').innerText = `${job.renderedFrames || 0} / ${job.totalFrames} frames`;
+      }
+    }
+
+    function hideActiveJob() {
+      isActiveRendering = false;
+      document.getElementById('activeJobBox').classList.add('hidden');
+      syncMiniRenderBar();
+    }
+
+    // --- Upload ZIP Handling ---
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const defaultDropMarkup = document.getElementById('dropZoneContent').innerHTML;
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length) uploadZip(e.target.files[0]);
+      fileInput.value = '';
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('drag-active');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('drag-active');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('drag-active');
+      if (e.dataTransfer.files.length) uploadZip(e.dataTransfer.files[0]);
+    });
+
+    async function uploadZip(file) {
+      const formData = new FormData();
+      formData.append('zipFile', file);
+
+      document.getElementById('dropZoneContent').innerHTML = `
+        <div class="py-4">
+          <div class="w-8 h-8 rounded-full border-2 border-[#74E4B9] border-t-transparent animate-spin mx-auto mb-3"></div>
+          <p class="text-sm font-medium text-[#1A1D1B]">Mengekstrak ${file.name}...</p>
+          <p class="text-xs text-[#6E716F] mt-1">Mendeteksi engine &amp; menyiapkan audio</p>
+        </div>
+      `;
+
+      try {
+        const res = await fetch('/api/upload', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+
+        currentUpload = data;
+        selectedAudioPath = data.detectedAudioPath || null;
+        displayProjectConfig(data, file.name);
+        const audioNote = data.detectedAudio ? ` · Audio ${data.detectedAudio} siap` : '';
+        showAlert('success', `Proyek ${file.name} berhasil dimuat${audioNote}.`);
+      } catch (err) {
+        showAlert('error', 'Gagal mengunggah ZIP: ' + err.message);
+      } finally {
+        document.getElementById('dropZoneContent').innerHTML = defaultDropMarkup;
+      }
+    }
+
+    function displayProjectConfig(data, zipName) {
+      document.getElementById('heroDropzone').classList.add('hidden');
+      document.getElementById('loadedState').classList.remove('hidden');
+
+      document.getElementById('uploadedFileName').innerText = zipName || 'project.zip';
+      const engineBadge = document.getElementById('engineBadge');
+      const audioChipHeader = document.getElementById('audioChipHeader');
+      const audioText = document.getElementById('audioFileNameText');
+      const remotionInputs = document.getElementById('remotionInputs');
+      const htmlFramesWrap = document.getElementById('htmlFramesWrap');
+      const metaText = document.getElementById('projectMetaText');
+
+      if (data.detectedAudio) {
+        audioChipHeader.className = 'chip-mint rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0 hidden sm:inline';
+        audioChipHeader.innerText = `✓ ${data.detectedAudio.toUpperCase()}`;
+        audioText.innerText = data.detectedAudio;
+      } else {
+        audioChipHeader.className = 'chip-neutral rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0 hidden sm:inline';
+        audioChipHeader.innerText = 'TANPA AUDIO';
+        audioText.innerText = 'Pilih file audio (.mp3/.wav)';
+      }
+
+      if (data.engine === 'html_canvas') {
+        engineBadge.className = 'chip-amber rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0';
+        engineBadge.innerText = '✓ HTML CANVAS';
+        remotionInputs.classList.add('hidden');
+        htmlFramesWrap.classList.remove('hidden');
+        document.getElementById('htmlEndFrame').value = data.endFrame || 1784;
+        metaText.innerText = `${data.width} × ${data.height} · ${data.fps} fps · ${data.durationInSec}s`;
+        const baseName = (zipName || 'canvas_video').replace(/\.zip$/i, '').replace(/[^\w-]/g, '_');
+        document.getElementById('outputNameInput').value = baseName;
+      } else {
+        engineBadge.className = 'chip-mint rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0';
+        engineBadge.innerText = '✓ REMOTION';
+        remotionInputs.classList.remove('hidden');
+        htmlFramesWrap.classList.add('hidden');
+
+        const select = document.getElementById('compositionSelect');
+        select.innerHTML = '';
+        data.compositions.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.innerText = `${c.id} (${c.width}×${c.height} · ${c.durationInSec}s @ ${c.fps}fps)`;
+          select.appendChild(opt);
+        });
+        if (data.compositions.length) {
+          const first = data.compositions[0];
+          metaText.innerText = `${first.width} × ${first.height} · ${first.fps} fps · ${first.durationInSec}s`;
+          document.getElementById('outputNameInput').value = first.id + '_render';
+        }
+      }
+    }
+
+    function resetProject() {
+      currentUpload = null;
+      selectedAudioPath = null;
+      document.getElementById('loadedState').classList.add('hidden');
+      document.getElementById('heroDropzone').classList.remove('hidden');
+    }
+
+    // --- External Audio Upload ---
+    document.getElementById('audioFileInput').addEventListener('change', async (e) => {
+      if (!e.target.files.length) return;
+      const file = e.target.files[0];
+      const formData = new FormData();
+      formData.append('audioFile', file);
+
+      try {
+        const res = await fetch('/api/upload-audio', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+
+        selectedAudioPath = data.audioPath;
+        document.getElementById('audioFileNameText').innerText = file.name;
+        const audioChipHeader = document.getElementById('audioChipHeader');
+        audioChipHeader.className = 'chip-mint rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0 hidden sm:inline';
+        audioChipHeader.innerText = `✓ ${file.name.toUpperCase()}`;
+        showAlert('success', `Audio ${file.name} berhasil dihubungkan.`);
+      } catch (err) {
+        showAlert('error', 'Gagal mengunggah audio: ' + err.message);
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    // --- Start Render ---
+    async function startRenderJob() {
+      if (!currentUpload) return;
+      const crf = document.getElementById('crfSelect').value;
+      const outputName = document.getElementById('outputNameInput').value;
+
+      const payload = {
+        engine: currentUpload.engine,
+        outputName,
+        crf,
+        audioPath: selectedAudioPath,
+      };
+
+      if (currentUpload.engine === 'html_canvas') {
+        payload.projectDir = currentUpload.projectDir;
+        payload.httpUrl = currentUpload.httpUrl;
+        payload.startFrame = 0;
+        payload.endFrame = document.getElementById('htmlEndFrame').value;
+        payload.fps = currentUpload.fps;
+        payload.width = currentUpload.width;
+        payload.height = currentUpload.height;
+      } else {
+        payload.serveUrl = currentUpload.serveUrl;
+        payload.compositionId = document.getElementById('compositionSelect').value;
+      }
+
+      try {
+        const res = await fetch('/api/render', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+        showAlert('success', `${data.job.outputName} masuk ke antrean render.`);
+        switchTab('queue');
+      } catch (err) {
+        showAlert('error', 'Gagal memulai render: ' + err.message);
+      }
+    }
+
+    async function renderSample(sampleId) {
+      try {
+        const res = await fetch('/api/render-sample', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sampleId }),
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+        showAlert('success', data.message);
+        switchTab('queue');
+      } catch (err) {
+        showAlert('error', err.message);
+      }
+    }
+
+    // --- Finished Videos Library ---
+    async function loadFinishedVideos(notify = false) {
+      try {
+        const res = await fetch('/api/outputs');
+        const list = await res.json();
+        const container = document.getElementById('finishedList');
+        document.getElementById('navLibraryBadge').innerText = list ? list.length : 0;
+        setTimeout(() => moveSlider(currentTab), 30);
+
+        if (!list || list.length === 0) {
+          container.innerHTML = `
+            <div class="surface-card rounded-[24px] p-12 text-center">
+              <p class="font-display text-lg text-[#1A1D1B]">Belum Ada Video</p>
+              <p class="text-xs text-[#6E716F] mt-1">Hasil render .mp4 akan muncul otomatis di sini.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = '';
+        list.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'surface-card surface-card-hover rounded-[22px] px-6 py-4 flex items-center justify-between gap-4';
+          el.innerHTML = `
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="w-11 h-11 rounded-2xl recessed-track flex items-center justify-center text-[#4B4E4C] shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-medium font-mono-tech text-[#1A1D1B] truncate">${item.name}</p>
+                <p class="text-xs text-[#6E716F] font-mono-tech mt-0.5">${item.size}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openVideoModal('${item.name.replace(/'/g, "\\'")}', '${item.url}')" data-tip="Putar Preview" aria-label="Putar Preview" class="btn-neutral btn-icon icon-play">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              </button>
+              <a href="${item.url}" download="${item.name}" data-tip="Unduh MP4" aria-label="Unduh MP4" class="btn-mint btn-icon icon-down">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+              </a>
+            </div>
+          `;
+          container.appendChild(el);
+        });
+
+        if (notify) showAlert('success', 'Daftar video diperbarui.');
+      } catch (err) {
+        if (notify) showAlert('error', 'Gagal memuat daftar video.');
+      }
+    }
+
+    // --- Inline Video Modal ---
+    function openVideoModal(name, url) {
+      const player = document.getElementById('videoModalPlayer');
+      document.getElementById('videoModalTitle').innerText = name;
+      const dl = document.getElementById('videoModalDownload');
+      dl.href = url;
+      dl.download = name;
+      player.src = url;
+      document.getElementById('videoModal').classList.remove('hidden');
+      player.play().catch(() => {});
+    }
+
+    function closeVideoModal() {
+      const player = document.getElementById('videoModalPlayer');
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      document.getElementById('videoModal').classList.add('hidden');
+    }
+
+    // --- Prompt Templates Modal ---
+    const PROMPTS = {
+      remotion_id: `Buatkan proyek motion graphics Remotion (React + TypeScript) yang akan saya render di studio lokal.
+
+Spesifikasi:
+- Tema/Naskah: [MASUKKAN TOPIK/NASKAH DISINI]
+- Format: 1080x1920 (Vertical 9:16) atau 1920x1080 (Horizontal 16:9) @ 30 FPS.
+
+Aturan Teknis Output (Wajib):
+1. Buat file 'src/Root.tsx' sebagai entry point yang mendaftarkan <Composition> lengkap dengan id, durationInFrames, fps, dan resolusi.
+2. Semua transisi dan animasi wajib deterministik berbasis frame menggunakan useCurrentFrame(), interpolate(), dan spring() dari 'remotion' (jika butuh 3D gunakan '@react-three/fiber' dan 'three').
+3. Taruh file audio narasi/BGM di dalam folder 'public/' jika ada, atau pisahkan agar bisa saya upload di studio.
+4. Kemas seluruh kode ke dalam satu file .ZIP yang bisa saya unduh, dengan struktur folder 'src/' dan 'public/' di dalamnya.`,
+
+      remotion_en: `Output as a downloadable .ZIP Remotion project. Must include 'src/Root.tsx' registering a <Composition> with id, durationInFrames, fps=30, and dimensions. Drive all animations deterministically via remotion's useCurrentFrame(), interpolate(), and spring() (use @react-three/fiber for 3D). Put audio in 'public/'. Keep source files inside 'src/'.`,
+
+      html_id: `Buatkan animasi motion berbasis Vanilla Web (HTML + Canvas/Three.js) yang kompatibel dengan headless render studio saya.
+
+Spesifikasi:
+- Tema/Naskah: [MASUKKAN TOPIK/NASKAH DISINI]
+- Format: 1080x1920 (Vertical) @ 30 FPS.
+
+Aturan Teknis Output (Wajib):
+1. File utama bernama 'index.html' dengan script pendukung modular (ES Module).
+2. Wajib sediakan fungsi render deterministik waktu di global window:
+   window.render = function(t) { ... }  // di mana 't' adalah waktu dalam detik (float)
+   (Setiap kali window.render(t) dipanggil, perbarui canvas/scene sesuai waktu t tersebut).
+3. Atur 'window.DUR = [durasi dalam detik]' dan set 'window.READY = true' setelah seluruh aset/font selesai dimuat.
+4. Jangan gunakan animasi real-time/requestAnimationFrame mandiri, seluruh gerakan wajib dikendalikan oleh window.render(t).
+5. Masukkan audio narasi (voice.mp3/wav) ke dalam folder proyek, dan opsional sertakan skrip mix.py jika membuat SFX/BGM prosedural.
+6. Kemas seluruh file ke dalam satu file .ZIP siap unduh.`,
+
+      html_en: `Output as a downloadable .ZIP containing 'index.html'. Must expose a deterministic time-stepper: window.render = (t) => { ... } (where t is elapsed seconds) and set window.DUR = [seconds] + window.READY = true on load. Drive all animations by t, never autonomous rAF. Include audio/voice file or mix.py in the ZIP.`
+    };
+
+    let activePromptKey = 'remotion_id';
+
+    function openPromptModal() {
+      selectPromptTab(activePromptKey);
+      document.getElementById('promptModal').classList.remove('hidden');
+    }
+
+    function closePromptModal() {
+      document.getElementById('promptModal').classList.add('hidden');
+    }
+
+    function selectPromptTab(key) {
+      activePromptKey = key;
+      document.getElementById('promptCode').innerText = PROMPTS[key];
+      ['remotion_id', 'remotion_en', 'html_id', 'html_en'].forEach(k => {
+        const el = document.getElementById('ptab-' + k);
+        if (!el) return;
+        el.className = k === key
+          ? 'pb-3 -mb-[2px] border-b-2 border-[#74E4B9] text-[#1A1D1B] transition cursor-pointer'
+          : 'pb-3 -mb-[2px] border-b-2 border-transparent text-[#6E716F] hover:text-[#1A1D1B] transition cursor-pointer';
+      });
+    }
+
+    function copyPrompt() {
+      navigator.clipboard.writeText(PROMPTS[activePromptKey]);
+      const svg = document.getElementById('copySvg');
+      const btn = document.getElementById('copyIconBtn');
+      svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />';
+      btn.setAttribute('data-tip', 'Tersalin!');
+      showAlert('success', 'Template prompt disalin ke clipboard.');
+      setTimeout(() => {
+        svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />';
+        btn.setAttribute('data-tip', 'Salin Prompt');
+      }, 1600);
+    }
+
+    // Close modals on backdrop click or Escape
+    ['promptModal', 'videoModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          if (id === 'promptModal') closePromptModal();
+          else closeVideoModal();
+        }
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePromptModal();
+        closeVideoModal();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      moveSlider(currentTab);
+      loadFinishedVideos();
+    });
+    window.addEventListener('resize', () => moveSlider(currentTab));
+  </script>
+</body>
+</html>

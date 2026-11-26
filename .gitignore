@@ -1,0 +1,8 @@
+node_modules/
+out/
+projects/
+uploads/
+.app-profile/
+temp_inspect/
+*.log
+.DS_Store

@@ -1,0 +1,25 @@
+{
+  "name": "motion-render-studio",
+  "version": "1.0.0",
+  "description": "Local offline motion graphics render studio for Remotion (2D & 3D Three.js) without LLM render limits",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.18.0",
+    "@remotion/bundler": "^4.0.260",
+    "@remotion/renderer": "^4.0.260",
+    "adm-zip": "^0.5.16",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "lucide-react": "^1.16.0",
+    "multer": "^1.4.5-lts.1",
+    "playwright-chromium": "^1.65.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.260",
+    "three": "^0.174.0"
+  }
+}
