@@ -57,10 +57,39 @@ async function renderHtmlCanvasProject({
     launchArgs.push('--use-gl=angle', '--use-angle=d3d11');
   }
 
-  const browser = await chromium.launch({
-    headless: true,
-    args: launchArgs,
-  });
+  // Fallback to system-installed Chrome/Edge/Brave (essential for older macOS 10.15 Catalina)
+  function findSystemBrowser() {
+    const candidates = process.platform === 'darwin'
+      ? [
+          '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+          '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+          '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+          '/Applications/Chromium.app/Contents/MacOS/Chromium',
+        ]
+      : [
+          'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+          'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+          'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+        ];
+    return candidates.find(p => fs.existsSync(p)) || null;
+  }
+
+  let browser;
+  try {
+    browser = await chromium.launch({
+      headless: true,
+      args: launchArgs,
+    });
+  } catch (launchErr) {
+    const sysBrowser = findSystemBrowser();
+    if (!sysBrowser) throw launchErr;
+    console.log(`[HTML Engine] Menggunakan browser sistem: ${sysBrowser}`);
+    browser = await chromium.launch({
+      headless: true,
+      executablePath: sysBrowser,
+      args: launchArgs,
+    });
+  }
 
   const page = await browser.newPage({
     viewport: { width, height },
