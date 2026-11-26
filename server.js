@@ -143,11 +143,19 @@ function synthesizeProceduralAudio(targetDir) {
 
   console.log(`[Audio Synthesizer] Menemukan ${mixPy}. Menjalankan Python untuk membuat BGM + SFX...`);
   try {
-    const py = spawnSync('python', [mixPy, mixWavOut], {
+    const pyBin = process.platform === 'win32' ? 'python' : 'python3';
+    let py = spawnSync(pyBin, [mixPy, mixWavOut], {
       cwd: episodeDir,
       windowsHide: true,
       encoding: 'utf8',
     });
+    if (py.error && pyBin === 'python3') {
+      py = spawnSync('python', [mixPy, mixWavOut], {
+        cwd: episodeDir,
+        windowsHide: true,
+        encoding: 'utf8',
+      });
+    }
     if (py.status === 0 && fs.existsSync(mixWavOut)) {
       console.log(`[Audio Synthesizer] Berhasil membuat trek audio master lengkap: ${mixWavOut}`);
       return mixWavOut;
@@ -280,7 +288,7 @@ app.post('/api/upload', upload.single('zipFile'), async (req, res) => {
     const baseModules = path.join(BASE_DIR, 'node_modules');
     if (!fs.existsSync(localModules)) {
       try {
-        fs.symlinkSync(baseModules, localModules, 'junction');
+        fs.symlinkSync(baseModules, localModules, process.platform === 'win32' ? 'junction' : 'dir');
       } catch (e) {}
     }
 

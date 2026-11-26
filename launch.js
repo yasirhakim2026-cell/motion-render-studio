@@ -31,12 +31,18 @@ async function waitForServer(maxMs = 15000) {
 }
 
 function findBrowser() {
-  const candidates = [
-    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
-    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
-  ];
+  const candidates = process.platform === 'darwin'
+    ? [
+        '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+        '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+        '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+      ]
+    : [
+        'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+        'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+        'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+        'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+      ];
   return candidates.find((p) => fs.existsSync(p)) || null;
 }
 
@@ -58,8 +64,11 @@ function findBrowser() {
 
   const browser = findBrowser();
   if (!browser) {
-    // Fallback to default browser
-    spawn('cmd.exe', ['/c', 'start', '', URL], { windowsHide: true, detached: true }).unref();
+    if (process.platform === 'darwin') {
+      spawn('open', [URL], { detached: true, stdio: 'ignore' }).unref();
+    } else {
+      spawn('cmd.exe', ['/c', 'start', '', URL], { windowsHide: true, detached: true }).unref();
+    }
     return;
   }
 

@@ -47,16 +47,19 @@ async function renderHtmlCanvasProject({
 
   if (onProgress) onProgress({ status: 'launching_browser', message: 'Membuka headless browser...' });
 
+  const launchArgs = [
+    '--disable-gpu-vsync',
+    '--force-device-scale-factor=1',
+    '--allow-file-access-from-files',
+    '--disable-web-security',
+  ];
+  if (process.platform === 'win32') {
+    launchArgs.push('--use-gl=angle', '--use-angle=d3d11');
+  }
+
   const browser = await chromium.launch({
     headless: true,
-    args: [
-      '--disable-gpu-vsync',
-      '--force-device-scale-factor=1',
-      '--allow-file-access-from-files',
-      '--disable-web-security',
-      '--use-gl=angle',
-      '--use-angle=d3d11',
-    ],
+    args: launchArgs,
   });
 
   const page = await browser.newPage({
