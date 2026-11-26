@@ -8,7 +8,7 @@ Studio render video motion lokal (tanpa limit kuota LLM) yang mendukung **Remoti
 3. **Python 3.9+** *(opsional, hanya jika proyek menggunakan skrip `mix.py` dengan `numpy` & `scipy`)*
 
 ## Cara Instalasi (Windows)
-1. Clone repo ini (`git clone <url-repo>`) atau ekstrak file ZIP ke folder mana saja.
+1. Clone repo ini (`git clone https://github.com/yasirhakim2026-cell/motion-render-studio.git`) atau ekstrak file ZIP ke folder mana saja.
 2. Klik dua kali **`setup.bat`** — skrip akan otomatis menginstal dependensi dan membuat ikon aplikasi **Motion Studio** di Desktop & Start Menu.
 3. Selesai! Kapan pun ingin memakai aplikasi, cukup klik ikon **Motion Studio** di Desktop/Start Menu (tanpa perlu membuka jendela CMD).
 
