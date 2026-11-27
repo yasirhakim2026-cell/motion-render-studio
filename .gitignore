@@ -4,5 +4,6 @@ projects/
 uploads/
 .app-profile/
 temp_inspect/
+cloudflared.exe
 *.log
 .DS_Store

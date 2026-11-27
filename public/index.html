@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -50,7 +50,6 @@
       color: #6B6E6C;
     }
 
-    /* Keyframes */
     @keyframes panelIn {
       from { opacity: 0; transform: translateY(10px) scale(0.992); }
       to   { opacity: 1; transform: translateY(0) scale(1); }
@@ -78,7 +77,6 @@
     .anim-modal { animation: modalIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .dot-pulse  { animation: pulseSoft 2.4s ease-in-out infinite; }
 
-    /* Ceramic Tactile Surfaces */
     .surface-card {
       background: linear-gradient(180deg, #FFFFFF 0%, #FAF9F5 100%);
       border: 1px solid #E2E0D9;
@@ -106,7 +104,6 @@
         0 4px 10px rgba(26, 29, 27, 0.04);
     }
 
-    /* Double-Rim Recessed Track */
     .recessed-track {
       background: linear-gradient(180deg, #DFDED8 0%, #E8E7E1 100%);
       border: 1px solid #D3D1CA;
@@ -115,7 +112,6 @@
         0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
-    /* Double-Rim Ceramic Recessed Input */
     .recessed-shell {
       background: linear-gradient(180deg, #E2E1DB 0%, #ECEBE6 100%);
       padding: 3px;
@@ -152,7 +148,6 @@
       padding-right: 38px;
     }
 
-    /* Dropzone */
     .dropzone-tactile {
       background: linear-gradient(180deg, #EBEAE5 0%, #F1F0EB 100%);
       border: 1.5px dashed #CAC8C0;
@@ -174,7 +169,6 @@
       color: #14523E;
     }
 
-    /* Sliding Segmented Pill */
     .seg-nav {
       position: relative;
       display: inline-flex;
@@ -194,9 +188,8 @@
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 1;
     }
-    .seg-btn { position: relative; z-index: 2; transition: color 0.2s ease; }
+    .seg-btn { position: relative; z-index: 2; transition: color 0.2s ease; cursor: pointer; }
 
-    /* Tactile Buttons */
     .btn-mint {
       background: linear-gradient(135deg, #C6F6E4 0%, #9EE4C8 55%, #82D9B7 100%);
       color: #12241D;
@@ -236,7 +229,6 @@
     }
     .btn-neutral:active { transform: translateY(0px) scale(0.96); }
 
-    /* Minimalist Circular Icon Buttons */
     .btn-icon {
       width: 36px;
       height: 36px;
@@ -320,6 +312,18 @@
       box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 6px 16px rgba(26,29,27,0.06);
     }
 
+    /* Clean Live Preview Frame */
+    .preview-stage {
+      background: #14161D;
+      border-radius: 18px;
+      border: 1px solid #D7D5CE;
+      box-shadow:
+        0 2px 8px rgba(26, 29, 27, 0.14) inset,
+        0 1px 0 rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+      position: relative;
+    }
+
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scroll::-webkit-scrollbar-track { background: transparent; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #CFCBC2; border-radius: 9999px; }
@@ -335,32 +339,32 @@
       </div>
       <div>
         <h1 class="font-display text-[21px] text-[#1A1D1B]">Motion Studio</h1>
-        <p class="micro-label mt-0.5">LOKAL · PORT 3000</p>
+        <p class="micro-label mt-0.5">RENDER ENGINE</p>
       </div>
     </div>
 
-    <!-- True Sliding Segmented Control -->
+    <!-- Sliding Segmented Tabs -->
     <nav id="segNav" class="recessed-track seg-nav rounded-full p-1 text-xs font-medium">
       <div id="segSlider" class="seg-slider"></div>
       <button id="nav-studio" onclick="switchTab('studio')" class="seg-btn rounded-full px-5 py-2 text-[#12241D]">
         Studio
       </button>
       <button id="nav-queue" onclick="switchTab('queue')" class="seg-btn rounded-full px-5 py-2 text-[#5F6360] flex items-center gap-1.5">
-        <span>Antrean</span>
+        <span>Queue</span>
         <span id="navQueueBadge" class="font-mono-tech text-[10px] bg-white/75 text-[#1A1D1B] px-1.5 py-0.5 rounded-full">0</span>
       </button>
       <button id="nav-library" onclick="switchTab('library')" class="seg-btn rounded-full px-5 py-2 text-[#5F6360] flex items-center gap-1.5">
-        <span>Hasil</span>
+        <span>Outputs</span>
         <span id="navLibraryBadge" class="font-mono-tech text-[10px] bg-white/75 text-[#1A1D1B] px-1.5 py-0.5 rounded-full">0</span>
       </button>
     </nav>
 
     <div class="flex items-center gap-2">
-      <span class="chip-mint rounded-full px-3 py-1.5 text-[11px] font-mono-tech font-medium flex items-center gap-1.5">
+      <button onclick="openWorkspaceModal()" data-tip="Switch Workspace" aria-label="Switch Workspace" class="chip-mint rounded-full px-3.5 py-1.5 text-xs font-medium flex items-center gap-2 cursor-pointer transition hover:-translate-y-0.5">
         <span class="w-1.5 h-1.5 rounded-full bg-[#1C7C5B] dot-pulse"></span>
-        AKTIF
-      </span>
-      <button onclick="openPromptModal()" data-tip="Template Prompt AI" aria-label="Template Prompt AI" class="btn-neutral btn-icon icon-pop">
+        <span id="activeWorkspaceLabel" class="font-mono-tech text-[11px] uppercase font-semibold">GENERAL</span>
+      </button>
+      <button onclick="openPromptModal()" data-tip="Prompts" aria-label="Prompts" class="btn-neutral btn-icon icon-pop">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
@@ -369,22 +373,22 @@
   </header>
 
   <!-- Tactile Alert Bar -->
-  <div id="alertContainer" class="w-full max-w-3xl mx-auto px-6 mb-5 hidden">
+  <div id="alertContainer" class="w-full max-w-4xl mx-auto px-6 mb-5 hidden">
     <div id="alertBox" class="alert-success rounded-full px-5 py-3 flex items-center justify-between text-xs font-medium">
       <div class="flex items-center gap-2.5">
         <span id="alertIcon" class="font-bold">✓</span>
         <span id="alertText"></span>
       </div>
-      <button onclick="hideAlert()" aria-label="Tutup notifikasi" class="opacity-65 hover:opacity-100 px-1.5 cursor-pointer">✕</button>
+      <button onclick="hideAlert()" aria-label="Dismiss" class="opacity-65 hover:opacity-100 px-1.5 cursor-pointer">✕</button>
     </div>
   </div>
 
-  <!-- Compact Live Render Strip (Visible on Studio/Library tabs when rendering) -->
-  <div id="miniRenderBar" onclick="switchTab('queue')" class="w-full max-w-3xl mx-auto px-6 mb-5 hidden cursor-pointer">
+  <!-- Compact Live Render Strip -->
+  <div id="miniRenderBar" onclick="switchTab('queue')" class="w-full max-w-4xl mx-auto px-6 mb-5 hidden cursor-pointer">
     <div class="surface-card rounded-full px-5 py-2.5 flex items-center justify-between gap-4 hover:border-[#96D8BE]">
       <div class="flex items-center gap-3 min-w-0">
         <span class="w-2 h-2 rounded-full bg-[#24A478] dot-pulse shrink-0"></span>
-        <span id="miniRenderName" class="text-xs font-mono-tech font-medium text-[#1A1D1B] truncate">Merender...</span>
+        <span id="miniRenderName" class="text-xs font-mono-tech font-medium text-[#1A1D1B] truncate">Rendering...</span>
       </div>
       <div class="flex items-center gap-3 shrink-0">
         <div class="w-28 recessed-track rounded-full h-2 p-0.5 overflow-hidden hidden sm:block">
@@ -395,21 +399,20 @@
     </div>
   </div>
 
-  <!-- Main Focused Container -->
-  <main class="w-full max-w-3xl mx-auto px-6 pb-16 flex-1">
+  <!-- Main Container -->
+  <main class="w-full max-w-4xl mx-auto px-6 pb-16 flex-1">
 
     <!-- TAB 1: STUDIO -->
     <section id="tab-studio" class="anim-panel space-y-6">
 
       <!-- State A: Hero Dropzone -->
-      <div id="heroDropzone" class="surface-card rounded-[26px] p-8 md:p-10">
+      <div id="heroDropzone" class="surface-card rounded-[26px] p-8 md:p-10 max-w-3xl mx-auto">
         <div class="flex items-start justify-between gap-4 mb-6">
           <div>
-            <span class="micro-label">01 / INGEST</span>
-            <h2 class="font-display text-[26px] text-[#1A1D1B] mt-1">Mulai Proyek Baru</h2>
-            <p class="text-xs text-[#6E716F] mt-1.5">Unggah arsip .zip Remotion atau HTML Canvas untuk dirender secara lokal.</p>
+            <span class="micro-label">01 / PROJECT</span>
+            <h2 class="font-display text-[26px] text-[#1A1D1B] mt-1">New Render</h2>
           </div>
-          <span class="chip-neutral rounded-full px-3 py-1 text-[10.5px] font-mono-tech shrink-0">AUTO-DETECT</span>
+          <span class="chip-neutral rounded-full px-3 py-1 text-[10.5px] font-mono-tech shrink-0">AUTO</span>
         </div>
 
         <input type="file" id="fileInput" accept=".zip" class="hidden" />
@@ -420,25 +423,25 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
               </svg>
             </div>
-            <p class="text-sm font-medium text-[#1A1D1B]">Tarik file <span class="font-mono-tech font-semibold">.zip</span> ke sini, atau klik untuk memilih</p>
-            <p class="text-xs text-[#6E716F] mt-1.5">Mendukung Remotion (Root.tsx) &amp; HTML Canvas (index.html + mix.py)</p>
+            <p class="text-sm font-medium text-[#1A1D1B]">Drop <span class="font-mono-tech font-semibold">.zip</span> or click to browse</p>
+            <p class="text-xs text-[#6E716F] mt-1.5">Remotion &amp; HTML Canvas</p>
           </div>
         </div>
 
         <div class="mt-6 pt-5 border-t border-[#ECEBE6] flex flex-wrap items-center justify-between gap-3">
-          <span class="micro-label">SAMPEL CEPAT</span>
+          <span class="micro-label">SAMPLES</span>
           <div class="flex items-center gap-2">
             <button onclick="renderSample('Sample2D')" class="btn-neutral rounded-full px-4 py-1.5 text-xs font-medium cursor-pointer">
-              2D Tipografi
+              2D Type
             </button>
             <button onclick="renderSample('Sample3D')" class="btn-neutral rounded-full px-4 py-1.5 text-xs font-medium cursor-pointer">
-              3D Three.js
+              3D Cube
             </button>
           </div>
         </div>
       </div>
 
-      <!-- State B: Compact File Bar + Elevated Config Card -->
+      <!-- State B: Compact File Bar + Split Live Preview & Config Card -->
       <div id="loadedState" class="hidden space-y-5 anim-panel">
         <!-- Compact File Bar -->
         <div class="surface-card rounded-full pl-5 pr-2 py-2 flex items-center justify-between gap-3">
@@ -448,99 +451,134 @@
             <span id="engineBadge" class="chip-mint rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0"></span>
             <span id="audioChipHeader" class="chip-neutral rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0 hidden sm:inline"></span>
           </div>
-          <button onclick="resetProject()" data-tip="Ganti File ZIP" aria-label="Ganti File ZIP" class="btn-neutral btn-icon icon-pop shrink-0">
+          <button onclick="resetProject()" data-tip="Change ZIP" aria-label="Change ZIP" class="btn-neutral btn-icon icon-pop shrink-0">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <!-- Elevated Config Card -->
-        <div class="surface-elevated rounded-[26px] p-8 space-y-7">
-          <div>
-            <span class="micro-label">02 / KONFIGURASI</span>
-            <h2 class="font-display text-[22px] text-[#1A1D1B] mt-1">Pengaturan Render</h2>
-            <p id="projectMetaText" class="text-xs text-[#6E716F] font-mono-tech mt-1"></p>
-          </div>
+        <!-- Split Card: Inline Visual Preview (Left) + Clean Controls (Right) -->
+        <div class="surface-elevated rounded-[26px] p-6 md:p-8">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <!-- Remotion Composition Select -->
-            <div id="remotionInputs" class="md:col-span-2 hidden">
-              <label class="micro-label block mb-2 pl-1">KOMPOSISI REMOTION</label>
-              <div class="recessed-shell">
-                <select id="compositionSelect" class="recessed-inner px-4 py-2.5 text-sm cursor-pointer"></select>
+            <!-- Left: Direct Minimal Visual Preview (5 cols) -->
+            <div class="md:col-span-5 flex flex-col items-center">
+              <div id="inlinePreviewWrap" class="preview-stage w-full flex items-center justify-center" style="height: 360px;">
+                <!-- Live HTML Iframe -->
+                <iframe id="inlinePreviewFrame" class="hidden border-0 pointer-events-none" sandbox="allow-scripts allow-same-origin"></iframe>
+
+                <!-- Remotion / Spec Fallback Preview -->
+                <div id="remotionPreviewStub" class="hidden text-center px-6 space-y-2">
+                  <div class="w-10 h-10 rounded-2xl bg-white/10 text-[#9EE4C8] mx-auto flex items-center justify-center font-display text-base">R</div>
+                  <p id="remotionStubTitle" class="text-xs font-mono-tech text-white/90">Remotion Composition</p>
+                  <p id="remotionStubMeta" class="text-[11px] font-mono-tech text-white/50">1920 × 1080 · 30 fps</p>
+                </div>
+
+                <!-- Subtle Corner Expand Button -->
+                <button id="expandPreviewBtn" onclick="openLivePreviewModal()" data-tip="Expand" aria-label="Expand Preview" class="hidden absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/55 hover:bg-black/75 text-white/90 backdrop-blur-sm flex items-center justify-center transition cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                  </svg>
+                </button>
               </div>
+              <p id="projectMetaText" class="text-[11px] text-[#6E716F] font-mono-tech mt-3 text-center"></p>
             </div>
 
-            <!-- Output Name -->
-            <div>
-              <label class="micro-label block mb-2 pl-1">NAMA FILE OUTPUT</label>
-              <div class="recessed-shell">
-                <input type="text" id="outputNameInput" placeholder="video_output" class="recessed-inner px-4 py-2.5 text-sm font-mono-tech" />
+            <!-- Right: Render Settings (7 cols) -->
+            <div class="md:col-span-7 space-y-5">
+              <div>
+                <span class="micro-label">02 / SETTINGS</span>
+                <h2 class="font-display text-[22px] text-[#1A1D1B] mt-0.5">Render Setup</h2>
               </div>
-            </div>
 
-            <!-- Quality CRF -->
-            <div>
-              <label class="micro-label block mb-2 pl-1">KUALITAS (CRF)</label>
-              <div class="recessed-shell">
-                <select id="crfSelect" class="recessed-inner px-4 py-2.5 text-sm cursor-pointer">
-                  <option value="18" selected>18 · Kualitas Tinggi</option>
-                  <option value="22">22 · Seimbang</option>
-                  <option value="26">26 · Cepat (Draft)</option>
-                </select>
-              </div>
-            </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div id="remotionInputs" class="sm:col-span-2 hidden">
+                  <label class="micro-label block mb-1.5 pl-1">COMPOSITION</label>
+                  <div class="recessed-shell">
+                    <select id="compositionSelect" class="recessed-inner px-4 py-2 text-sm cursor-pointer"></select>
+                  </div>
+                </div>
 
-            <!-- HTML Canvas Frame Count -->
-            <div id="htmlFramesWrap" class="hidden">
-              <label class="micro-label block mb-2 pl-1">JUMLAH FRAME</label>
-              <div class="recessed-shell">
-                <input type="number" id="htmlEndFrame" class="recessed-inner px-4 py-2.5 text-sm font-mono-tech" />
-              </div>
-            </div>
+                <div>
+                  <label class="micro-label block mb-1.5 pl-1">FILENAME</label>
+                  <div class="recessed-shell">
+                    <input type="text" id="outputNameInput" placeholder="output" class="recessed-inner px-4 py-2 text-sm font-mono-tech" />
+                  </div>
+                </div>
 
-            <!-- Audio Track Upload -->
-            <div id="audioFieldWrap">
-              <label class="micro-label block mb-2 pl-1">TREK AUDIO</label>
-              <input type="file" id="audioFileInput" accept=".mp3,.wav,.m4a,.aac" class="hidden" />
-              <div class="recessed-shell flex items-center">
-                <div class="recessed-inner pl-4 pr-1 py-1 flex items-center justify-between gap-2">
-                  <span id="audioFileNameText" class="text-xs font-mono-tech text-[#555856] truncate">Tanpa audio</span>
-                  <button onclick="document.getElementById('audioFileInput').click()" data-tip="Pilih / Ganti Audio" aria-label="Pilih / Ganti Audio" class="btn-neutral btn-icon icon-pop shrink-0">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-                    </svg>
-                  </button>
+                <div>
+                  <label class="micro-label block mb-1.5 pl-1">QUALITY</label>
+                  <div class="recessed-shell">
+                    <select id="crfSelect" class="recessed-inner px-4 py-2 text-sm cursor-pointer">
+                      <option value="18" selected>High (CRF 18)</option>
+                      <option value="22">Balanced (CRF 22)</option>
+                      <option value="26">Draft (CRF 26)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="htmlFramesWrap" class="hidden">
+                  <label class="micro-label block mb-1.5 pl-1">FRAMES</label>
+                  <div class="recessed-shell">
+                    <input type="number" id="htmlEndFrame" class="recessed-inner px-4 py-2 text-sm font-mono-tech" />
+                  </div>
+                </div>
+
+                <div id="audioFieldWrap">
+                  <label class="micro-label block mb-1.5 pl-1">AUDIO</label>
+                  <input type="file" id="audioFileInput" accept=".mp3,.wav,.m4a,.aac" class="hidden" />
+                  <div id="audioDropShell" class="recessed-shell flex items-center">
+                    <div class="recessed-inner pl-4 pr-1 py-1 flex items-center justify-between gap-2">
+                      <span id="audioFileNameText" class="text-xs font-mono-tech text-[#555856] truncate">Drop or browse</span>
+                      <button onclick="document.getElementById('audioFileInput').click()" data-tip="Audio" aria-label="Select Audio" class="btn-neutral btn-icon icon-pop shrink-0">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <div class="pt-4 border-t border-[#ECEBE6] flex items-center justify-between gap-4">
-            <span id="outputDirText" class="text-xs text-[#6E716F] font-mono-tech truncate">D:\motion-render-studio\out</span>
-            <button onclick="startRenderJob()" class="btn-mint rounded-full px-8 py-3 text-sm font-semibold flex items-center gap-2 shrink-0 cursor-pointer">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <span>Mulai Render</span>
-            </button>
+              <div class="pt-4 border-t border-[#ECEBE6] flex items-center justify-between gap-4">
+                <span class="text-xs text-[#6E716F] font-mono-tech truncate">
+                  → <span id="targetWorkspacePath" class="text-[#1A1D1B] font-semibold">out/</span>
+                </span>
+                <button onclick="startRenderJob()" class="btn-mint rounded-full px-7 py-2.5 text-sm font-semibold flex items-center gap-2 shrink-0 cursor-pointer">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <span>Render</span>
+                </button>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
 
     </section>
 
-    <!-- TAB 2: ANTREAN -->
-    <section id="tab-queue" class="hidden space-y-6">
-      <!-- Active Render Card -->
+    <!-- TAB 2: QUEUE -->
+    <section id="tab-queue" class="hidden space-y-6 max-w-3xl mx-auto">
       <div id="activeJobBox" class="hidden surface-elevated rounded-[26px] p-8 space-y-5">
         <div class="flex items-start justify-between gap-4">
           <div class="min-w-0">
-            <span class="chip-mint rounded-full px-3 py-1 text-[10.5px] font-mono-tech font-semibold">RENDERING</span>
+            <div class="flex items-center gap-2">
+              <span class="chip-mint rounded-full px-3 py-1 text-[10.5px] font-mono-tech font-semibold">RENDERING</span>
+              <span id="activeEtaBadge" class="chip-neutral rounded-full px-2.5 py-1 text-[10.5px] font-mono-tech hidden"></span>
+            </div>
             <h3 id="activeJobTitle" class="font-display text-[22px] text-[#1A1D1B] mt-2.5 truncate">video.mp4</h3>
           </div>
-          <div class="text-right shrink-0">
-            <div id="activeJobPercent" class="text-3xl font-semibold font-mono-tech tracking-tight text-[#1A1D1B]">0%</div>
-            <div id="activeFramesText" class="text-xs text-[#6E716F] font-mono-tech mt-0.5">0 / 0 frames</div>
+          <div class="flex items-start gap-3 shrink-0">
+            <div class="text-right">
+              <div id="activeJobPercent" class="text-3xl font-semibold font-mono-tech tracking-tight text-[#1A1D1B]">0%</div>
+              <div id="activeFramesText" class="text-xs text-[#6E716F] font-mono-tech mt-0.5">0 / 0</div>
+            </div>
+            <button onclick="cancelActiveJob()" data-tip="Cancel" aria-label="Cancel" class="btn-neutral btn-icon icon-pop hover:text-[#991B1B] mt-1">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
           </div>
         </div>
 
@@ -549,59 +587,149 @@
         </div>
 
         <div class="flex items-center justify-between text-xs font-mono-tech text-[#6E716F]">
-          <span id="activeEngineText">ENGINE: REMOTION</span>
-          <span id="activeAudioText">AUDIO: —</span>
+          <span id="activeEngineText">REMOTION</span>
+          <span id="activeAudioText">NO AUDIO</span>
         </div>
       </div>
 
-      <!-- Empty Queue State -->
       <div id="emptyQueueBox" class="surface-card rounded-[26px] p-12 text-center">
-        <p class="font-display text-lg text-[#1A1D1B]">Antrean Kosong</p>
-        <p class="text-xs text-[#6E716F] mt-1.5">Unggah proyek di tab Studio untuk memulai render baru.</p>
+        <p class="font-display text-lg text-[#1A1D1B]">Queue Empty</p>
+        <p class="text-xs text-[#6E716F] mt-1">Upload a project in Studio to start.</p>
       </div>
 
-      <!-- Queued List -->
       <div id="queueListWrap" class="hidden surface-card rounded-[24px] p-7">
-        <span class="micro-label block mb-4">BERIKUTNYA</span>
+        <span class="micro-label block mb-4">UP NEXT</span>
         <div id="queueList" class="space-y-3"></div>
       </div>
     </section>
 
-    <!-- TAB 3: HASIL VIDEO -->
-    <section id="tab-library" class="hidden space-y-5">
-      <div class="flex items-center justify-between px-1">
+    <!-- TAB 3: OUTPUTS -->
+    <section id="tab-library" class="hidden space-y-5 max-w-3xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-1">
         <div>
-          <span class="micro-label">OUTPUT LOKAL</span>
-          <h2 class="font-display text-[22px] text-[#1A1D1B] mt-0.5">Video Selesai</h2>
+          <span class="micro-label">OUTPUTS</span>
+          <h2 class="font-display text-[22px] text-[#1A1D1B] mt-0.5">Rendered Videos</h2>
         </div>
-        <button onclick="loadFinishedVideos(true)" data-tip="Muat Ulang" aria-label="Muat Ulang" class="btn-neutral btn-icon icon-spin">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-        </button>
+        <div class="flex items-center gap-2">
+          <div class="recessed-shell w-44 sm:w-52">
+            <input type="text" id="librarySearchInput" oninput="renderFinishedList()" placeholder="Search..." class="recessed-inner px-4 py-1.5 text-xs" />
+          </div>
+          <button onclick="loadFinishedVideos(true)" data-tip="Refresh" aria-label="Refresh" class="btn-neutral btn-icon icon-spin shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <div id="workspaceFilterBar" class="flex flex-wrap items-center gap-2 px-1"></div>
 
       <div id="finishedList" class="space-y-3.5">
         <div class="surface-card rounded-[24px] p-10 text-center text-xs text-[#6E716F]">
-          Belum ada file video.
+          No videos yet.
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Inline Video Preview Modal -->
+  <!-- Workspace Modal -->
+  <div id="workspaceModal" class="fixed inset-0 bg-[#1A1D1B]/35 backdrop-blur-[4px] z-50 hidden flex items-center justify-center p-6">
+    <div class="surface-elevated anim-modal rounded-[26px] max-w-md w-full p-7 space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="micro-label">WORKSPACE</span>
+          <h3 class="font-display text-[20px] text-[#1A1D1B] mt-0.5">Select Folder</h3>
+        </div>
+        <button onclick="closeWorkspaceModal()" data-tip="Close" aria-label="Close" class="btn-neutral btn-icon icon-pop">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="workspaceQuickList" class="flex flex-wrap gap-2"></div>
+      <div class="flex items-center gap-2 pt-1">
+        <div class="recessed-shell flex-1">
+          <input type="text" id="newWorkspaceInput" placeholder="New workspace name..." class="recessed-inner px-4 py-2 text-xs font-mono-tech" />
+        </div>
+        <button onclick="saveWorkspaceFromInput()" class="btn-mint rounded-full px-5 py-2.5 text-xs font-semibold cursor-pointer shrink-0">
+          Set
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Modal -->
+  <div id="renameModal" class="fixed inset-0 bg-[#1A1D1B]/35 backdrop-blur-[4px] z-50 hidden flex items-center justify-center p-6">
+    <div class="surface-elevated anim-modal rounded-[26px] max-w-md w-full p-7 space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="micro-label">FILE</span>
+          <h3 class="font-display text-[20px] text-[#1A1D1B] mt-0.5">Rename</h3>
+        </div>
+        <button onclick="closeRenameModal()" data-tip="Close" aria-label="Close" class="btn-neutral btn-icon icon-pop">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="recessed-shell">
+        <input type="text" id="renameFileInput" class="recessed-inner px-4 py-2.5 text-sm font-mono-tech" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeRenameModal()" class="btn-neutral rounded-full px-4 py-2 text-xs font-medium cursor-pointer">Cancel</button>
+        <button onclick="confirmRenameFile()" class="btn-mint rounded-full px-5 py-2 text-xs font-semibold cursor-pointer">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="deleteModal" class="fixed inset-0 bg-[#1A1D1B]/35 backdrop-blur-[4px] z-50 hidden flex items-center justify-center p-6">
+    <div class="surface-elevated anim-modal rounded-[26px] max-w-sm w-full p-7 space-y-5">
+      <div>
+        <span class="micro-label">CONFIRM</span>
+        <h3 class="font-display text-[20px] text-[#1A1D1B] mt-0.5">Delete Video?</h3>
+        <p id="deleteFileNameText" class="text-xs font-mono-tech text-[#6E716F] mt-2 break-all"></p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeDeleteModal()" class="btn-neutral rounded-full px-4 py-2 text-xs font-medium cursor-pointer">Cancel</button>
+        <button onclick="confirmDeleteFile()" class="alert-error rounded-full px-5 py-2 text-xs font-semibold cursor-pointer">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expanded Live Preview Modal -->
+  <div id="livePreviewModal" class="fixed inset-0 bg-[#1A1D1B]/35 backdrop-blur-[4px] z-50 hidden flex items-center justify-center p-6">
+    <div class="surface-elevated anim-modal rounded-[26px] max-w-xl w-full p-6 space-y-4">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <span class="micro-label">PREVIEW</span>
+          <h3 class="font-display text-[19px] text-[#1A1D1B]">Visual Check</h3>
+        </div>
+        <button onclick="closeLivePreviewModal()" data-tip="Close" aria-label="Close" class="btn-neutral btn-icon icon-pop">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="recessed-track rounded-2xl overflow-hidden bg-[#14161D] flex items-center justify-center" style="height: 66vh;">
+        <iframe id="livePreviewFrame" class="w-full h-full border-0" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Video Player Modal -->
   <div id="videoModal" class="fixed inset-0 bg-[#1A1D1B]/35 backdrop-blur-[4px] z-50 hidden flex items-center justify-center p-6">
     <div class="surface-elevated anim-modal rounded-[26px] max-w-2xl w-full p-6 space-y-4">
       <div class="flex items-center justify-between gap-4">
         <span id="videoModalTitle" class="text-sm font-semibold font-mono-tech text-[#1A1D1B] truncate">preview.mp4</span>
         <div class="flex items-center gap-2 shrink-0">
-          <a id="videoModalDownload" href="#" download class="btn-mint btn-icon icon-down" data-tip="Unduh MP4" aria-label="Unduh MP4">
+          <a id="videoModalDownload" href="#" download class="btn-mint btn-icon icon-down" data-tip="Download" aria-label="Download">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
           </a>
-          <button onclick="closeVideoModal()" data-tip="Tutup" aria-label="Tutup" class="btn-neutral btn-icon icon-pop">
+          <button onclick="closeVideoModal()" data-tip="Close" aria-label="Close" class="btn-neutral btn-icon icon-pop">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -614,15 +742,15 @@
     </div>
   </div>
 
-  <!-- Prompt Template Modal -->
+  <!-- Prompt Templates Modal -->
   <div id="promptModal" class="fixed inset-0 bg-[#1A1D1B]/35 backdrop-blur-[4px] z-50 hidden flex items-center justify-center p-6">
     <div class="surface-elevated anim-modal rounded-[26px] max-w-2xl w-full p-8 space-y-6">
       <div class="flex items-center justify-between">
         <div>
-          <span class="micro-label">PROMPT LIBRARY</span>
-          <h3 class="font-display text-[22px] text-[#1A1D1B] mt-0.5">Template Prompt AI</h3>
+          <span class="micro-label">PROMPTS</span>
+          <h3 class="font-display text-[22px] text-[#1A1D1B] mt-0.5">AI Templates</h3>
         </div>
-        <button onclick="closePromptModal()" data-tip="Tutup" aria-label="Tutup" class="btn-neutral btn-icon icon-pop">
+        <button onclick="closePromptModal()" data-tip="Close" aria-label="Close" class="btn-neutral btn-icon icon-pop">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -630,15 +758,15 @@
       </div>
 
       <div class="border-b-2 border-[#E6E5E0] flex flex-wrap items-center gap-5 text-xs font-medium">
-        <button id="ptab-remotion_id" onclick="selectPromptTab('remotion_id')" class="pb-3 -mb-[2px] border-b-2 border-[#74E4B9] text-[#1A1D1B] transition cursor-pointer">Remotion (ID)</button>
-        <button id="ptab-remotion_en" onclick="selectPromptTab('remotion_en')" class="pb-3 -mb-[2px] border-b-2 border-transparent text-[#6E716F] hover:text-[#1A1D1B] transition cursor-pointer">Remotion (EN)</button>
-        <button id="ptab-html_id" onclick="selectPromptTab('html_id')" class="pb-3 -mb-[2px] border-b-2 border-transparent text-[#6E716F] hover:text-[#1A1D1B] transition cursor-pointer">HTML Canvas (ID)</button>
-        <button id="ptab-html_en" onclick="selectPromptTab('html_en')" class="pb-3 -mb-[2px] border-b-2 border-transparent text-[#6E716F] hover:text-[#1A1D1B] transition cursor-pointer">HTML Canvas (EN)</button>
+        <button id="ptab-remotion_en" onclick="selectPromptTab('remotion_en')" class="pb-3 -mb-[2px] border-b-2 border-[#74E4B9] text-[#1A1D1B] transition cursor-pointer">Remotion</button>
+        <button id="ptab-html_en" onclick="selectPromptTab('html_en')" class="pb-3 -mb-[2px] border-b-2 border-transparent text-[#6E716F] hover:text-[#1A1D1B] transition cursor-pointer">HTML Canvas</button>
+        <button id="ptab-remotion_id" onclick="selectPromptTab('remotion_id')" class="pb-3 -mb-[2px] border-b-2 border-transparent text-[#6E716F] hover:text-[#1A1D1B] transition cursor-pointer">Remotion (ID)</button>
+        <button id="ptab-html_id" onclick="selectPromptTab('html_id')" class="pb-3 -mb-[2px] border-b-2 border-transparent text-[#6E716F] hover:text-[#1A1D1B] transition cursor-pointer">HTML (ID)</button>
       </div>
 
       <div class="relative">
         <pre id="promptCode" class="recessed-track custom-scroll rounded-2xl p-5 pr-14 text-xs font-mono-tech text-[#2B2E2C] whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto"></pre>
-        <button id="copyIconBtn" onclick="copyPrompt()" data-tip="Salin Prompt" aria-label="Salin Prompt" class="btn-mint btn-icon icon-pop absolute top-3 right-3">
+        <button id="copyIconBtn" onclick="copyPrompt()" data-tip="Copy" aria-label="Copy" class="btn-mint btn-icon icon-pop absolute top-3 right-3">
           <svg id="copySvg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
@@ -652,7 +780,74 @@
     let currentUpload = null;
     let selectedAudioPath = null;
     let isActiveRendering = false;
+    let currentActiveJobId = null;
     let alertTimer = null;
+    let activeWorkspace = localStorage.getItem('motion_studio_workspace') || 'umum';
+    let libraryFilterWs = activeWorkspace === 'umum' ? 'all' : activeWorkspace;
+    let allOutputsCache = [];
+    let knownWorkspaces = ['umum'];
+    let pendingRename = null;
+    let pendingDelete = null;
+
+    function normalizeWs(val) {
+      return String(val || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'umum';
+    }
+
+    function wsDisplay(ws) {
+      return ws === 'umum' ? 'GENERAL' : ws.toUpperCase();
+    }
+
+    function formatEta(sec) {
+      if (!sec || sec <= 0) return '';
+      if (sec < 60) return `~${sec}s left`;
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `~${m}m ${s}s left`;
+    }
+
+    function applyWorkspace(ws) {
+      activeWorkspace = normalizeWs(ws);
+      localStorage.setItem('motion_studio_workspace', activeWorkspace);
+      document.getElementById('activeWorkspaceLabel').innerText = wsDisplay(activeWorkspace);
+      const targetPath = document.getElementById('targetWorkspacePath');
+      if (targetPath) targetPath.innerText = activeWorkspace === 'umum' ? 'out/' : `out/${activeWorkspace}/`;
+      libraryFilterWs = activeWorkspace === 'umum' ? 'all' : activeWorkspace;
+      if (!knownWorkspaces.includes(activeWorkspace)) knownWorkspaces.push(activeWorkspace);
+      renderWorkspaceFilterBar();
+      renderFinishedList();
+    }
+
+    function openWorkspaceModal() {
+      const list = document.getElementById('workspaceQuickList');
+      list.innerHTML = '';
+      Array.from(new Set(['umum', activeWorkspace, ...knownWorkspaces])).forEach(ws => {
+        const b = document.createElement('button');
+        b.className = (ws === activeWorkspace ? 'chip-mint' : 'btn-neutral') + ' rounded-full px-3.5 py-1.5 text-xs font-mono-tech uppercase cursor-pointer';
+        b.innerText = wsDisplay(ws);
+        b.onclick = () => {
+          applyWorkspace(ws);
+          closeWorkspaceModal();
+          showAlert('success', `Workspace: ${wsDisplay(ws)}`);
+        };
+        list.appendChild(b);
+      });
+      document.getElementById('newWorkspaceInput').value = '';
+      document.getElementById('workspaceModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('newWorkspaceInput').focus(), 60);
+    }
+
+    function closeWorkspaceModal() {
+      document.getElementById('workspaceModal').classList.add('hidden');
+    }
+
+    function saveWorkspaceFromInput() {
+      const val = document.getElementById('newWorkspaceInput').value;
+      if (!val.trim()) return;
+      const ws = normalizeWs(val);
+      applyWorkspace(ws);
+      closeWorkspaceModal();
+      showAlert('success', `Workspace: ${wsDisplay(ws)}`);
+    }
 
     // --- Sliding Segmented Tabs ---
     function moveSlider(tab) {
@@ -703,11 +898,48 @@
       wrap.classList.remove('hidden');
 
       if (alertTimer) clearTimeout(alertTimer);
-      alertTimer = setTimeout(hideAlert, 5500);
+      alertTimer = setTimeout(hideAlert, 5000);
     }
 
     function hideAlert() {
       document.getElementById('alertContainer').classList.add('hidden');
+    }
+
+    // --- Inline Live Visual Preview Scaling ---
+    function mountInlinePreview(data) {
+      const wrap = document.getElementById('inlinePreviewWrap');
+      const frame = document.getElementById('inlinePreviewFrame');
+      const stub = document.getElementById('remotionPreviewStub');
+      const expandBtn = document.getElementById('expandPreviewBtn');
+
+      if (data.engine === 'html_canvas' && data.httpUrl) {
+        stub.classList.add('hidden');
+        frame.classList.remove('hidden');
+        expandBtn.classList.remove('hidden');
+
+        const w = data.width || 1080;
+        const h = data.height || 1920;
+        const boxW = wrap.clientWidth || 300;
+        const boxH = 360;
+        const scale = Math.min(boxW / w, boxH / h);
+
+        frame.style.width = w + 'px';
+        frame.style.height = h + 'px';
+        frame.style.transform = `scale(${scale})`;
+        frame.style.transformOrigin = 'center center';
+        frame.style.flexShrink = '0';
+
+        const sep = data.httpUrl.includes('?') ? '&' : '?';
+        frame.src = data.httpUrl + sep + 'play=1';
+      } else {
+        frame.classList.add('hidden');
+        frame.src = 'about:blank';
+        expandBtn.classList.add('hidden');
+        stub.classList.remove('hidden');
+        const first = (data.compositions && data.compositions[0]) || { id: 'Composition', width: 1920, height: 1080, fps: 30 };
+        document.getElementById('remotionStubTitle').innerText = first.id;
+        document.getElementById('remotionStubMeta').innerText = `${first.width} × ${first.height} · ${first.fps} fps`;
+      }
     }
 
     // --- SSE Live Events ---
@@ -716,29 +948,31 @@
     evtSource.addEventListener('queue', (e) => {
       const data = JSON.parse(e.data);
       updateQueueUI(data.queue, data.activeJob);
-      if (data.outputDir) document.getElementById('outputDirText').innerText = data.outputDir;
     });
 
-    evtSource.addEventListener('job_started', (e) => {
-      showActiveJob(JSON.parse(e.data));
-    });
-
-    evtSource.addEventListener('job_progress', (e) => {
-      updateActiveProgress(JSON.parse(e.data));
-    });
+    evtSource.addEventListener('job_started', (e) => showActiveJob(JSON.parse(e.data)));
+    evtSource.addEventListener('job_progress', (e) => updateActiveProgress(JSON.parse(e.data)));
 
     evtSource.addEventListener('job_completed', (e) => {
       const job = JSON.parse(e.data);
       hideActiveJob();
       loadFinishedVideos();
-      showAlert('success', `Render selesai: ${job.outputName}`);
+      showAlert('success', `Rendered: ${job.outputName}`);
+    });
+
+    evtSource.addEventListener('job_cancelled', (e) => {
+      const job = JSON.parse(e.data);
+      if (currentActiveJobId === job.id) hideActiveJob();
+      showAlert('warning', `Cancelled: ${job.outputName}`);
     });
 
     evtSource.addEventListener('job_failed', (e) => {
       const job = JSON.parse(e.data);
       hideActiveJob();
-      showAlert('error', 'Render gagal: ' + job.error);
+      showAlert('error', 'Failed: ' + job.error);
     });
+
+    evtSource.addEventListener('outputs_changed', () => loadFinishedVideos());
 
     function updateQueueUI(queue, activeJob) {
       const badge = document.getElementById('navQueueBadge');
@@ -764,13 +998,24 @@
         queue.forEach(item => {
           const el = document.createElement('div');
           el.className = 'recessed-track rounded-2xl px-5 py-4 flex items-center justify-between gap-4';
-          const audioLabel = item.audioPath ? 'Audio Aktif' : 'Tanpa Audio';
+          const audioLabel = item.audioPath ? 'Audio' : 'Silent';
+          const wsTag = wsDisplay(item.workspace || 'umum');
           el.innerHTML = `
             <div class="min-w-0">
-              <p class="text-sm font-medium font-mono-tech text-[#1A1D1B] truncate">${item.outputName}</p>
+              <div class="flex items-center gap-2">
+                <p class="text-sm font-medium font-mono-tech text-[#1A1D1B] truncate">${item.outputName}</p>
+                <span class="chip-mint rounded-full px-2 py-0.5 text-[9.5px] font-mono-tech shrink-0">${wsTag}</span>
+              </div>
               <p class="text-xs text-[#6E716F] mt-0.5">${item.engine === 'html_canvas' ? 'HTML Canvas' : 'Remotion'} · ${audioLabel}</p>
             </div>
-            <span class="chip-neutral rounded-full px-3 py-1 text-[10.5px] font-mono-tech shrink-0">ANTRE</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="chip-neutral rounded-full px-3 py-1 text-[10.5px] font-mono-tech">QUEUED</span>
+              <button onclick="cancelJob('${item.id}')" data-tip="Remove" aria-label="Remove" class="btn-neutral btn-icon icon-pop hover:text-[#991B1B]">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
           `;
           queueList.appendChild(el);
         });
@@ -779,13 +1024,33 @@
       }
     }
 
+    async function cancelJob(jobId) {
+      if (!jobId) return;
+      try {
+        const res = await fetch('/api/render/cancel', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jobId }),
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+      } catch (err) {
+        showAlert('error', err.message);
+      }
+    }
+
+    function cancelActiveJob() {
+      if (currentActiveJobId) cancelJob(currentActiveJobId);
+    }
+
     function showActiveJob(job) {
       isActiveRendering = true;
+      currentActiveJobId = job.id;
       document.getElementById('activeJobBox').classList.remove('hidden');
       document.getElementById('emptyQueueBox').classList.add('hidden');
       document.getElementById('activeJobTitle').innerText = job.outputName || job.compositionId;
-      document.getElementById('activeEngineText').innerText = `ENGINE: ${job.engine === 'html_canvas' ? 'HTML CANVAS' : 'REMOTION'}`;
-      document.getElementById('activeAudioText').innerText = job.audioPath ? 'AUDIO: AKTIF' : 'AUDIO: MUTE';
+      document.getElementById('activeEngineText').innerText = `${job.engine === 'html_canvas' ? 'HTML CANVAS' : 'REMOTION'} · ${wsDisplay(job.workspace || 'umum')}`;
+      document.getElementById('activeAudioText').innerText = job.audioPath ? 'AUDIO ON' : 'SILENT';
       document.getElementById('miniRenderName').innerText = job.outputName || job.compositionId;
       updateActiveProgress(job);
       syncMiniRenderBar();
@@ -795,20 +1060,28 @@
       const pct = job.progress || 0;
       document.getElementById('activeJobPercent').innerText = `${pct}%`;
       document.getElementById('activeProgressBar').style.width = `${pct}%`;
-      document.getElementById('miniRenderPct').innerText = `${pct}%`;
+      document.getElementById('miniRenderPct').innerText = job.etaSeconds ? `${pct}% · ${formatEta(job.etaSeconds)}` : `${pct}%`;
       document.getElementById('miniRenderProgress').style.width = `${pct}%`;
       if (job.totalFrames) {
-        document.getElementById('activeFramesText').innerText = `${job.renderedFrames || 0} / ${job.totalFrames} frames`;
+        document.getElementById('activeFramesText').innerText = `${job.renderedFrames || 0} / ${job.totalFrames}`;
+      }
+      const etaBadge = document.getElementById('activeEtaBadge');
+      if (job.etaSeconds) {
+        etaBadge.innerText = formatEta(job.etaSeconds);
+        etaBadge.classList.remove('hidden');
+      } else {
+        etaBadge.classList.add('hidden');
       }
     }
 
     function hideActiveJob() {
       isActiveRendering = false;
+      currentActiveJobId = null;
       document.getElementById('activeJobBox').classList.add('hidden');
       syncMiniRenderBar();
     }
 
-    // --- Upload ZIP Handling ---
+    // --- Upload ZIP ---
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
     const defaultDropMarkup = document.getElementById('dropZoneContent').innerHTML;
@@ -819,13 +1092,8 @@
       fileInput.value = '';
     });
 
-    dropZone.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      dropZone.classList.add('drag-active');
-    });
-    dropZone.addEventListener('dragleave', () => {
-      dropZone.classList.remove('drag-active');
-    });
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-active'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-active'));
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
       dropZone.classList.remove('drag-active');
@@ -839,8 +1107,7 @@
       document.getElementById('dropZoneContent').innerHTML = `
         <div class="py-4">
           <div class="w-8 h-8 rounded-full border-2 border-[#74E4B9] border-t-transparent animate-spin mx-auto mb-3"></div>
-          <p class="text-sm font-medium text-[#1A1D1B]">Mengekstrak ${file.name}...</p>
-          <p class="text-xs text-[#6E716F] mt-1">Mendeteksi engine &amp; menyiapkan audio</p>
+          <p class="text-sm font-medium text-[#1A1D1B]">Loading ${file.name}...</p>
         </div>
       `;
 
@@ -852,10 +1119,9 @@
         currentUpload = data;
         selectedAudioPath = data.detectedAudioPath || null;
         displayProjectConfig(data, file.name);
-        const audioNote = data.detectedAudio ? ` · Audio ${data.detectedAudio} siap` : '';
-        showAlert('success', `Proyek ${file.name} berhasil dimuat${audioNote}.`);
+        showAlert('success', data.detectedAudio ? `Loaded · Audio: ${data.detectedAudio}` : `Loaded: ${file.name}`);
       } catch (err) {
-        showAlert('error', 'Gagal mengunggah ZIP: ' + err.message);
+        showAlert('error', err.message);
       } finally {
         document.getElementById('dropZoneContent').innerHTML = defaultDropMarkup;
       }
@@ -879,22 +1145,22 @@
         audioText.innerText = data.detectedAudio;
       } else {
         audioChipHeader.className = 'chip-neutral rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0 hidden sm:inline';
-        audioChipHeader.innerText = 'TANPA AUDIO';
-        audioText.innerText = 'Pilih file audio (.mp3/.wav)';
+        audioChipHeader.innerText = 'SILENT';
+        audioText.innerText = 'Drop or browse';
       }
 
       if (data.engine === 'html_canvas') {
         engineBadge.className = 'chip-amber rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0';
-        engineBadge.innerText = '✓ HTML CANVAS';
+        engineBadge.innerText = 'HTML CANVAS';
         remotionInputs.classList.add('hidden');
         htmlFramesWrap.classList.remove('hidden');
-        document.getElementById('htmlEndFrame').value = data.endFrame || 1784;
+        document.getElementById('htmlEndFrame').value = data.endFrame || 300;
         metaText.innerText = `${data.width} × ${data.height} · ${data.fps} fps · ${data.durationInSec}s`;
-        const baseName = (zipName || 'canvas_video').replace(/\.zip$/i, '').replace(/[^\w-]/g, '_');
+        const baseName = (zipName || 'video').replace(/\.zip$/i, '').replace(/[^\w-]/g, '_');
         document.getElementById('outputNameInput').value = baseName;
       } else {
         engineBadge.className = 'chip-mint rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0';
-        engineBadge.innerText = '✓ REMOTION';
+        engineBadge.innerText = 'REMOTION';
         remotionInputs.classList.remove('hidden');
         htmlFramesWrap.classList.add('hidden');
 
@@ -903,28 +1169,39 @@
         data.compositions.forEach(c => {
           const opt = document.createElement('option');
           opt.value = c.id;
-          opt.innerText = `${c.id} (${c.width}×${c.height} · ${c.durationInSec}s @ ${c.fps}fps)`;
+          opt.innerText = `${c.id} (${c.width}×${c.height} · ${c.durationInSec}s)`;
           select.appendChild(opt);
         });
         if (data.compositions.length) {
           const first = data.compositions[0];
           metaText.innerText = `${first.width} × ${first.height} · ${first.fps} fps · ${first.durationInSec}s`;
-          document.getElementById('outputNameInput').value = first.id + '_render';
+          document.getElementById('outputNameInput').value = first.id;
         }
       }
+
+      // Mount direct visual preview smoothly after layout renders
+      requestAnimationFrame(() => mountInlinePreview(data));
     }
 
     function resetProject() {
       currentUpload = null;
       selectedAudioPath = null;
+      document.getElementById('inlinePreviewFrame').src = 'about:blank';
       document.getElementById('loadedState').classList.add('hidden');
       document.getElementById('heroDropzone').classList.remove('hidden');
     }
 
-    // --- External Audio Upload ---
-    document.getElementById('audioFileInput').addEventListener('change', async (e) => {
-      if (!e.target.files.length) return;
-      const file = e.target.files[0];
+    document.getElementById('htmlEndFrame').addEventListener('input', (e) => {
+      if (!currentUpload || currentUpload.engine !== 'html_canvas') return;
+      const frames = Math.max(1, parseInt(e.target.value, 10) || 0);
+      const sec = (frames / (currentUpload.fps || 30)).toFixed(1);
+      document.getElementById('projectMetaText').innerText =
+        `${currentUpload.width} × ${currentUpload.height} · ${currentUpload.fps} fps · ${sec}s`;
+    });
+
+    // --- Audio Upload ---
+    async function handleAudioFileUpload(file) {
+      if (!file) return;
       const formData = new FormData();
       formData.append('audioFile', file);
 
@@ -938,13 +1215,39 @@
         const audioChipHeader = document.getElementById('audioChipHeader');
         audioChipHeader.className = 'chip-mint rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0 hidden sm:inline';
         audioChipHeader.innerText = `✓ ${file.name.toUpperCase()}`;
-        showAlert('success', `Audio ${file.name} berhasil dihubungkan.`);
+        showAlert('success', `Audio linked: ${file.name}`);
       } catch (err) {
-        showAlert('error', 'Gagal mengunggah audio: ' + err.message);
-      } finally {
-        e.target.value = '';
+        showAlert('error', err.message);
       }
+    }
+
+    document.getElementById('audioFileInput').addEventListener('change', async (e) => {
+      if (e.target.files.length) await handleAudioFileUpload(e.target.files[0]);
+      e.target.value = '';
     });
+
+    const audioDropShell = document.getElementById('audioDropShell');
+    audioDropShell.addEventListener('dragover', (e) => { e.preventDefault(); audioDropShell.style.borderColor = '#74E4B9'; });
+    audioDropShell.addEventListener('dragleave', () => { audioDropShell.style.borderColor = ''; });
+    audioDropShell.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      audioDropShell.style.borderColor = '';
+      if (e.dataTransfer.files.length) await handleAudioFileUpload(e.dataTransfer.files[0]);
+    });
+
+    // --- Expanded Visual Preview Modal ---
+    function openLivePreviewModal() {
+      if (!currentUpload || !currentUpload.httpUrl) return;
+      const frame = document.getElementById('livePreviewFrame');
+      const sep = currentUpload.httpUrl.includes('?') ? '&' : '?';
+      frame.src = currentUpload.httpUrl + sep + 'play=1';
+      document.getElementById('livePreviewModal').classList.remove('hidden');
+    }
+
+    function closeLivePreviewModal() {
+      document.getElementById('livePreviewFrame').src = 'about:blank';
+      document.getElementById('livePreviewModal').classList.add('hidden');
+    }
 
     // --- Start Render ---
     async function startRenderJob() {
@@ -954,6 +1257,7 @@
 
       const payload = {
         engine: currentUpload.engine,
+        workspace: activeWorkspace,
         outputName,
         crf,
         audioPath: selectedAudioPath,
@@ -980,10 +1284,10 @@
         });
         const data = await res.json();
         if (data.error) throw new Error(data.error);
-        showAlert('success', `${data.job.outputName} masuk ke antrean render.`);
+        showAlert('success', `Queued: ${data.job.outputName}`);
         switchTab('queue');
       } catch (err) {
-        showAlert('error', 'Gagal memulai render: ' + err.message);
+        showAlert('error', err.message);
       }
     }
 
@@ -992,73 +1296,186 @@
         const res = await fetch('/api/render-sample', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sampleId }),
+          body: JSON.stringify({ sampleId, workspace: activeWorkspace }),
         });
         const data = await res.json();
         if (data.error) throw new Error(data.error);
-        showAlert('success', data.message);
+        showAlert('success', `Queued: ${sampleId}`);
         switchTab('queue');
       } catch (err) {
         showAlert('error', err.message);
       }
     }
 
-    // --- Finished Videos Library ---
+    // --- Outputs Library ---
+    function formatShortDate(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString('en-US', { day: '2-digit', month: 'short' }) + ', ' +
+               d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+      } catch { return ''; }
+    }
+
+    function renderWorkspaceFilterBar() {
+      const bar = document.getElementById('workspaceFilterBar');
+      if (!bar) return;
+      bar.innerHTML = '';
+      const opts = ['all', ...Array.from(new Set(['umum', activeWorkspace, ...knownWorkspaces]))];
+      opts.forEach(ws => {
+        const btn = document.createElement('button');
+        const isActive = libraryFilterWs === ws;
+        btn.className = (isActive ? 'chip-mint font-semibold' : 'btn-neutral text-[#5F6360]') + ' rounded-full px-3.5 py-1 text-[11px] font-mono-tech uppercase cursor-pointer transition';
+        btn.innerText = ws === 'all' ? 'All' : (ws === activeWorkspace ? `${wsDisplay(ws)} (You)` : wsDisplay(ws));
+        btn.onclick = () => {
+          libraryFilterWs = ws;
+          renderWorkspaceFilterBar();
+          renderFinishedList();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderFinishedList() {
+      const container = document.getElementById('finishedList');
+      const q = (document.getElementById('librarySearchInput')?.value || '').trim().toLowerCase();
+
+      const filtered = allOutputsCache.filter(item => {
+        if (libraryFilterWs !== 'all' && item.workspace !== libraryFilterWs) return false;
+        if (q && !item.name.toLowerCase().includes(q) && !item.workspace.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="surface-card rounded-[24px] p-12 text-center">
+            <p class="font-display text-lg text-[#1A1D1B]">No Videos</p>
+            <p class="text-xs text-[#6E716F] mt-1">Nothing in this folder yet.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      filtered.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'surface-card surface-card-hover rounded-[22px] px-5 py-4 flex items-center justify-between gap-4';
+        const safeName = item.name.replace(/'/g, "\\'");
+        const safeWs = item.workspace.replace(/'/g, "\\'");
+        el.innerHTML = `
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div onclick="openVideoModal('${safeName}', '${item.url}')" class="w-14 h-11 rounded-xl recessed-track overflow-hidden bg-[#141615] shrink-0 cursor-pointer relative group">
+              <video src="${item.url}#t=0.8" preload="metadata" muted playsinline class="w-full h-full object-cover"></video>
+              <div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              </div>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <p class="text-sm font-medium font-mono-tech text-[#1A1D1B] truncate">${item.name}</p>
+                <span class="chip-neutral rounded-full px-2 py-0.5 text-[9.5px] font-mono-tech uppercase shrink-0">${wsDisplay(item.workspace)}</span>
+              </div>
+              <p class="text-xs text-[#6E716F] font-mono-tech mt-0.5">${formatShortDate(item.date)} · ${item.size}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openVideoModal('${safeName}', '${item.url}')" data-tip="Play" aria-label="Play" class="btn-neutral btn-icon icon-play">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            </button>
+            <button onclick="openRenameModal('${safeWs}', '${safeName}')" data-tip="Rename" aria-label="Rename" class="btn-neutral btn-icon icon-pop">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </button>
+            <button onclick="openDeleteModal('${safeWs}', '${safeName}')" data-tip="Delete" aria-label="Delete" class="btn-neutral btn-icon icon-pop hover:text-[#991B1B]">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+            <a href="${item.url}" download="${item.name}" data-tip="Download" aria-label="Download" class="btn-mint btn-icon icon-down">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+            </a>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+    }
+
     async function loadFinishedVideos(notify = false) {
       try {
         const res = await fetch('/api/outputs');
-        const list = await res.json();
-        const container = document.getElementById('finishedList');
-        document.getElementById('navLibraryBadge').innerText = list ? list.length : 0;
+        const data = await res.json();
+        allOutputsCache = Array.isArray(data) ? data : (data.files || []);
+        knownWorkspaces = Array.isArray(data.workspaces) ? data.workspaces : ['umum'];
+        document.getElementById('navLibraryBadge').innerText = allOutputsCache.length;
         setTimeout(() => moveSlider(currentTab), 30);
-
-        if (!list || list.length === 0) {
-          container.innerHTML = `
-            <div class="surface-card rounded-[24px] p-12 text-center">
-              <p class="font-display text-lg text-[#1A1D1B]">Belum Ada Video</p>
-              <p class="text-xs text-[#6E716F] mt-1">Hasil render .mp4 akan muncul otomatis di sini.</p>
-            </div>
-          `;
-          return;
-        }
-
-        container.innerHTML = '';
-        list.forEach(item => {
-          const el = document.createElement('div');
-          el.className = 'surface-card surface-card-hover rounded-[22px] px-6 py-4 flex items-center justify-between gap-4';
-          el.innerHTML = `
-            <div class="flex items-center gap-4 min-w-0">
-              <div class="w-11 h-11 rounded-2xl recessed-track flex items-center justify-center text-[#4B4E4C] shrink-0">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-medium font-mono-tech text-[#1A1D1B] truncate">${item.name}</p>
-                <p class="text-xs text-[#6E716F] font-mono-tech mt-0.5">${item.size}</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button onclick="openVideoModal('${item.name.replace(/'/g, "\\'")}', '${item.url}')" data-tip="Putar Preview" aria-label="Putar Preview" class="btn-neutral btn-icon icon-play">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-              </button>
-              <a href="${item.url}" download="${item.name}" data-tip="Unduh MP4" aria-label="Unduh MP4" class="btn-mint btn-icon icon-down">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-              </a>
-            </div>
-          `;
-          container.appendChild(el);
-        });
-
-        if (notify) showAlert('success', 'Daftar video diperbarui.');
+        renderWorkspaceFilterBar();
+        renderFinishedList();
+        if (notify) showAlert('success', 'Refreshed.');
       } catch (err) {
-        if (notify) showAlert('error', 'Gagal memuat daftar video.');
+        if (notify) showAlert('error', 'Refresh failed.');
       }
     }
 
-    // --- Inline Video Modal ---
+    function openRenameModal(ws, name) {
+      pendingRename = { workspace: ws, oldName: name };
+      document.getElementById('renameFileInput').value = name.replace(/\.mp4$/i, '');
+      document.getElementById('renameModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('renameFileInput').select(), 60);
+    }
+    function closeRenameModal() {
+      pendingRename = null;
+      document.getElementById('renameModal').classList.add('hidden');
+    }
+    async function confirmRenameFile() {
+      if (!pendingRename) return;
+      const newName = document.getElementById('renameFileInput').value.trim();
+      if (!newName) return;
+      try {
+        const res = await fetch('/api/outputs/rename', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...pendingRename, newName }),
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+        closeRenameModal();
+        showAlert('success', `Renamed to ${data.name}`);
+        loadFinishedVideos();
+      } catch (err) {
+        showAlert('error', err.message);
+      }
+    }
+
+    function openDeleteModal(ws, name) {
+      pendingDelete = { workspace: ws, name };
+      document.getElementById('deleteFileNameText').innerText = `${wsDisplay(ws).toLowerCase()}/${name}`;
+      document.getElementById('deleteModal').classList.remove('hidden');
+    }
+    function closeDeleteModal() {
+      pendingDelete = null;
+      document.getElementById('deleteModal').classList.add('hidden');
+    }
+    async function confirmDeleteFile() {
+      if (!pendingDelete) return;
+      try {
+        const res = await fetch('/api/outputs', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(pendingDelete),
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+        closeDeleteModal();
+        showAlert('success', 'Deleted.');
+        loadFinishedVideos();
+      } catch (err) {
+        showAlert('error', err.message);
+      }
+    }
+
+    // --- Video Modal ---
     function openVideoModal(name, url) {
       const player = document.getElementById('videoModalPlayer');
       document.getElementById('videoModalTitle').innerText = name;
@@ -1078,42 +1495,15 @@
       document.getElementById('videoModal').classList.add('hidden');
     }
 
-    // --- Prompt Templates Modal ---
+    // --- Prompt Templates ---
     const PROMPTS = {
-      remotion_id: `Buatkan proyek motion graphics Remotion (React + TypeScript) yang akan saya render di studio lokal.
-
-Spesifikasi:
-- Tema/Naskah: [MASUKKAN TOPIK/NASKAH DISINI]
-- Format: 1080x1920 (Vertical 9:16) atau 1920x1080 (Horizontal 16:9) @ 30 FPS.
-
-Aturan Teknis Output (Wajib):
-1. Buat file 'src/Root.tsx' sebagai entry point yang mendaftarkan <Composition> lengkap dengan id, durationInFrames, fps, dan resolusi.
-2. Semua transisi dan animasi wajib deterministik berbasis frame menggunakan useCurrentFrame(), interpolate(), dan spring() dari 'remotion' (jika butuh 3D gunakan '@react-three/fiber' dan 'three').
-3. Taruh file audio narasi/BGM di dalam folder 'public/' jika ada, atau pisahkan agar bisa saya upload di studio.
-4. Kemas seluruh kode ke dalam satu file .ZIP yang bisa saya unduh, dengan struktur folder 'src/' dan 'public/' di dalamnya.`,
-
       remotion_en: `Output as a downloadable .ZIP Remotion project. Must include 'src/Root.tsx' registering a <Composition> with id, durationInFrames, fps=30, and dimensions. Drive all animations deterministically via remotion's useCurrentFrame(), interpolate(), and spring() (use @react-three/fiber for 3D). Put audio in 'public/'. Keep source files inside 'src/'.`,
-
-      html_id: `Buatkan animasi motion berbasis Vanilla Web (HTML + Canvas/Three.js) yang kompatibel dengan headless render studio saya.
-
-Spesifikasi:
-- Tema/Naskah: [MASUKKAN TOPIK/NASKAH DISINI]
-- Format: 1080x1920 (Vertical) @ 30 FPS.
-
-Aturan Teknis Output (Wajib):
-1. File utama bernama 'index.html' dengan script pendukung modular (ES Module).
-2. Wajib sediakan fungsi render deterministik waktu di global window:
-   window.render = function(t) { ... }  // di mana 't' adalah waktu dalam detik (float)
-   (Setiap kali window.render(t) dipanggil, perbarui canvas/scene sesuai waktu t tersebut).
-3. Atur 'window.DUR = [durasi dalam detik]' dan set 'window.READY = true' setelah seluruh aset/font selesai dimuat.
-4. Jangan gunakan animasi real-time/requestAnimationFrame mandiri, seluruh gerakan wajib dikendalikan oleh window.render(t).
-5. Masukkan audio narasi (voice.mp3/wav) ke dalam folder proyek, dan opsional sertakan skrip mix.py jika membuat SFX/BGM prosedural.
-6. Kemas seluruh file ke dalam satu file .ZIP siap unduh.`,
-
-      html_en: `Output as a downloadable .ZIP containing 'index.html'. Must expose a deterministic time-stepper: window.render = (t) => { ... } (where t is elapsed seconds) and set window.DUR = [seconds] + window.READY = true on load. Drive all animations by t, never autonomous rAF. Include audio/voice file or mix.py in the ZIP.`
+      html_en: `Output as a downloadable .ZIP containing 'index.html'. Must expose a deterministic time-stepper: window.render = (t) => { ... } (where t is elapsed seconds) and set window.DUR = [seconds] + window.READY = true on load. Drive all animations by t, never autonomous rAF. Include audio/voice file or mix.py in the ZIP.`,
+      remotion_id: `Buatkan proyek motion graphics Remotion (React + TypeScript) dalam .ZIP dengan 'src/Root.tsx' yang mendaftarkan <Composition> (id, durationInFrames, fps=30, dimensi). Semua animasi deterministik via useCurrentFrame(), interpolate(), spring() (@react-three/fiber untuk 3D). Taruh audio di 'public/'.`,
+      html_id: `Buatkan animasi Vanilla Web (HTML + Canvas/Three.js) dalam .ZIP dengan 'index.html'. Wajib ekspos window.render = (t) => { ... } berbasis detik, set window.DUR dan window.READY = true. Sertakan file audio atau mix.py di dalam ZIP.`
     };
 
-    let activePromptKey = 'remotion_id';
+    let activePromptKey = 'remotion_en';
 
     function openPromptModal() {
       selectPromptTab(activePromptKey);
@@ -1127,7 +1517,7 @@ Aturan Teknis Output (Wajib):
     function selectPromptTab(key) {
       activePromptKey = key;
       document.getElementById('promptCode').innerText = PROMPTS[key];
-      ['remotion_id', 'remotion_en', 'html_id', 'html_en'].forEach(k => {
+      ['remotion_en', 'html_en', 'remotion_id', 'html_id'].forEach(k => {
         const el = document.getElementById('ptab-' + k);
         if (!el) return;
         el.className = k === key
@@ -1141,20 +1531,30 @@ Aturan Teknis Output (Wajib):
       const svg = document.getElementById('copySvg');
       const btn = document.getElementById('copyIconBtn');
       svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />';
-      btn.setAttribute('data-tip', 'Tersalin!');
-      showAlert('success', 'Template prompt disalin ke clipboard.');
+      btn.setAttribute('data-tip', 'Copied');
+      showAlert('success', 'Copied to clipboard.');
       setTimeout(() => {
         svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />';
-        btn.setAttribute('data-tip', 'Salin Prompt');
+        btn.setAttribute('data-tip', 'Copy');
       }, 1600);
     }
 
-    // Close modals on backdrop click or Escape
-    ['promptModal', 'videoModal'].forEach(id => {
+    document.getElementById('newWorkspaceInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') saveWorkspaceFromInput();
+    });
+    document.getElementById('renameFileInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') confirmRenameFile();
+    });
+
+    ['promptModal', 'videoModal', 'livePreviewModal', 'workspaceModal', 'renameModal', 'deleteModal'].forEach(id => {
       document.getElementById(id).addEventListener('click', (e) => {
         if (e.target.id === id) {
           if (id === 'promptModal') closePromptModal();
-          else closeVideoModal();
+          else if (id === 'videoModal') closeVideoModal();
+          else if (id === 'livePreviewModal') closeLivePreviewModal();
+          else if (id === 'workspaceModal') closeWorkspaceModal();
+          else if (id === 'renameModal') closeRenameModal();
+          else closeDeleteModal();
         }
       });
     });
@@ -1162,14 +1562,24 @@ Aturan Teknis Output (Wajib):
       if (e.key === 'Escape') {
         closePromptModal();
         closeVideoModal();
+        closeLivePreviewModal();
+        closeWorkspaceModal();
+        closeRenameModal();
+        closeDeleteModal();
       }
     });
 
     window.addEventListener('load', () => {
+      document.getElementById('activeWorkspaceLabel').innerText = wsDisplay(activeWorkspace);
+      const targetPath = document.getElementById('targetWorkspacePath');
+      if (targetPath) targetPath.innerText = activeWorkspace === 'umum' ? 'out/' : `out/${activeWorkspace}/`;
       moveSlider(currentTab);
       loadFinishedVideos();
     });
-    window.addEventListener('resize', () => moveSlider(currentTab));
+    window.addEventListener('resize', () => {
+      moveSlider(currentTab);
+      if (currentUpload) mountInlinePreview(currentUpload);
+    });
   </script>
 </body>
 </html>
