@@ -1119,7 +1119,11 @@
         currentUpload = data;
         selectedAudioPath = data.detectedAudioPath || null;
         displayProjectConfig(data, file.name);
-        showAlert('success', data.detectedAudio ? `Loaded · Audio: ${data.detectedAudio}` : `Loaded: ${file.name}`);
+        if (data.audioWarning) {
+          showAlert('warning', data.audioWarning);
+        } else {
+          showAlert('success', data.detectedAudio ? `Loaded · Audio: ${data.detectedAudio}` : `Loaded: ${file.name}`);
+        }
       } catch (err) {
         showAlert('error', err.message);
       } finally {
@@ -1140,9 +1144,15 @@
       const metaText = document.getElementById('projectMetaText');
 
       if (data.detectedAudio) {
-        audioChipHeader.className = 'chip-mint rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0 hidden sm:inline';
-        audioChipHeader.innerText = `✓ ${data.detectedAudio.toUpperCase()}`;
-        audioText.innerText = data.detectedAudio;
+        if (data.audioWarning) {
+          audioChipHeader.className = 'chip-amber rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0 hidden sm:inline';
+          audioChipHeader.innerText = `! ${data.detectedAudio.toUpperCase()} (FALLBACK)`;
+          audioText.innerText = `${data.detectedAudio} (mix.py failed)`;
+        } else {
+          audioChipHeader.className = 'chip-mint rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0 hidden sm:inline';
+          audioChipHeader.innerText = `✓ ${data.detectedAudio.toUpperCase()}`;
+          audioText.innerText = data.detectedAudio;
+        }
       } else {
         audioChipHeader.className = 'chip-neutral rounded-full px-2.5 py-0.5 text-[10.5px] font-mono-tech shrink-0 hidden sm:inline';
         audioChipHeader.innerText = 'SILENT';

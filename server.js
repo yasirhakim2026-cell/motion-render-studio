@@ -242,7 +242,7 @@ function synthesizeProceduralAudio(targetDir) {
     for (const f of files) {
       const full = path.join(dir, f);
       if (fs.statSync(full).isDirectory() && f !== 'node_modules') {
-        if (f === 'library') libraryDir = full;
+        if (f.toLowerCase() === 'library') libraryDir = full;
         scan(full);
       } else {
         const lower = f.toLowerCase();
@@ -256,10 +256,10 @@ function synthesizeProceduralAudio(targetDir) {
   // If ZIP already ships a pre-built mix.mp3 or mix.wav, use it immediately without blocking on Python!
   if (prebuiltMix && fs.existsSync(prebuiltMix)) {
     console.log(`[Audio] Menggunakan audio mix siap pakai dari ZIP: ${prebuiltMix}`);
-    return prebuiltMix;
+    return { audioPath: prebuiltMix, mixPyFound: Boolean(mixPy), error: null };
   }
 
-  if (!mixPy) return null;
+  if (!mixPy) return { audioPath: null, mixPyFound: false, error: null };
 
   const episodeDir = path.dirname(mixPy);
   const outDir = path.join(episodeDir, 'out');
@@ -267,41 +267,76 @@ function synthesizeProceduralAudio(targetDir) {
   const mixWavOut = path.join(outDir, 'mix.wav');
   const mixWavLocal = path.join(episodeDir, 'mix.wav');
 
-  if (libraryDir) {
-    const libJsonPath = path.join(episodeDir, 'library.json');
-    fs.writeFileSync(libJsonPath, JSON.stringify({ LIB: libraryDir.replace(/\\/g, '/') }));
+  // Fallback for libraryDir if not bundled inside the uploaded episode ZIP
+  if (!libraryDir) {
+    const candidates = [
+      path.join(BASE_DIR, 'library'),
+      'D:\\Codex\\LocalData\\ChatGPTWorkspaces\\MOTION\\lemo-opuscar-crayon-kit',
+      'D:\\antigravity-customizations\\skills\\cartoon-3d-animated-shorts',
+    ];
+    for (const cand of candidates) {
+      if (fs.existsSync(cand) && (
+        fs.existsSync(path.join(cand, 'core', 'audio', 'sfx.py')) ||
+        fs.existsSync(path.join(cand, 'audio', 'sfx.py')) ||
+        fs.existsSync(path.join(cand, 'templates', 'audio', 'sfx.py'))
+      )) {
+        libraryDir = cand;
+        break;
+      }
+    }
   }
 
-  console.log(`[Audio Synthesizer] Menemukan ${mixPy}. Menjalankan Python (timeout 30s)...`);
-  try {
-    const pyBin = process.platform === 'win32' ? 'python' : 'python3';
-    let py = spawnSync(pyBin, [mixPy, mixWavOut], {
-      cwd: episodeDir,
-      windowsHide: true,
-      encoding: 'utf8',
-      timeout: 30000,
-    });
-    if (py.error && pyBin === 'python3') {
-      py = spawnSync('python', [mixPy, mixWavOut], {
+  if (libraryDir) {
+    const libJsonPath = path.join(episodeDir, 'library.json');
+    try {
+      fs.writeFileSync(libJsonPath, JSON.stringify({ LIB: libraryDir.replace(/\\/g, '/') }));
+      console.log(`[Audio Synthesizer] library.json dibuat -> LIB: ${libraryDir}`);
+    } catch (e) {
+      console.error('[Audio Synthesizer] Gagal menulis library.json:', e.message);
+    }
+  }
+
+  // Check if mix.wav was already generated previously
+  if (fs.existsSync(mixWavOut)) {
+    console.log(`[Audio Synthesizer] Menggunakan mix.wav yang sudah tersedia: ${mixWavOut}`);
+    return { audioPath: mixWavOut, mixPyFound: true, error: null };
+  }
+  if (fs.existsSync(mixWavLocal)) {
+    console.log(`[Audio Synthesizer] Menggunakan mix.wav yang sudah tersedia: ${mixWavLocal}`);
+    return { audioPath: mixWavLocal, mixPyFound: true, error: null };
+  }
+
+  console.log(`[Audio Synthesizer] Menemukan ${mixPy}. Menjalankan Python audio synthesis (timeout 60s)...`);
+  let lastErr = null;
+  const pyBins = process.platform === 'win32' ? ['python', 'py', 'python3'] : ['python3', 'python'];
+
+  for (const pyBin of pyBins) {
+    try {
+      const py = spawnSync(pyBin, [mixPy, mixWavOut], {
         cwd: episodeDir,
         windowsHide: true,
         encoding: 'utf8',
-        timeout: 30000,
+        timeout: 60000,
       });
+
+      if (py.status === 0 && fs.existsSync(mixWavOut)) {
+        console.log(`[Audio Synthesizer] Berhasil membuat trek audio master: ${mixWavOut}`);
+        return { audioPath: mixWavOut, mixPyFound: true, error: null };
+      }
+      if (py.status === 0 && fs.existsSync(mixWavLocal)) {
+        console.log(`[Audio Synthesizer] Berhasil membuat trek audio master: ${mixWavLocal}`);
+        return { audioPath: mixWavLocal, mixPyFound: true, error: null };
+      }
+
+      lastErr = py.stderr || py.stdout || (py.error && py.error.message);
+      if (lastErr) console.warn(`[Audio Synthesizer ${pyBin} Output]:`, lastErr);
+    } catch (err) {
+      lastErr = err.message;
     }
-    if (py.status === 0 && fs.existsSync(mixWavOut)) {
-      console.log(`[Audio Synthesizer] Berhasil membuat trek audio master: ${mixWavOut}`);
-      return mixWavOut;
-    }
-    if (py.status === 0 && fs.existsSync(mixWavLocal)) {
-      console.log(`[Audio Synthesizer] Berhasil membuat trek audio master: ${mixWavLocal}`);
-      return mixWavLocal;
-    }
-    console.log('[Audio Synthesizer Warning]:', py.stderr || py.stdout || (py.error && py.error.message));
-  } catch (err) {
-    console.error('[Audio Synthesizer Error]:', err.message);
   }
-  return null;
+
+  console.error('[Audio Synthesizer Failed]: mix.py gagal menghasilkan mix.wav. Detail:', lastErr);
+  return { audioPath: null, mixPyFound: true, error: lastErr };
 }
 
 // Helper: Auto-detect duration, total frames, fps, and resolution for HTML Canvas projects
@@ -457,11 +492,17 @@ app.post('/api/upload', upload.single('zipFile'), async (req, res) => {
     }
 
     // 1. Synthesize procedural SFX/BGM if mix.py exists
-    let synthesizedAudio = synthesizeProceduralAudio(targetDir);
+    const synthResult = synthesizeProceduralAudio(targetDir);
+    let detectedAudio = synthResult.audioPath;
+    let audioSynthesisWarning = null;
+    if (synthResult.mixPyFound && !synthResult.audioPath) {
+      audioSynthesisWarning = `mix.py terdeteksi namun gagal diproses. Video menggunakan fallback audio. Error: ${synthResult.error || 'unknown'}`;
+      console.warn('[Audio Upload Warning]', audioSynthesisWarning);
+    }
 
     // 2. Scan for audio files in the ZIP if no procedural audio synthesized
-    let detectedAudio = synthesizedAudio;
     if (!detectedAudio) {
+      const candidates = [];
       function findAudio(dir) {
         const files = fs.readdirSync(dir);
         for (const file of files) {
@@ -469,12 +510,27 @@ app.post('/api/upload', upload.single('zipFile'), async (req, res) => {
           if (fs.statSync(full).isDirectory() && file !== 'node_modules') {
             findAudio(full);
           } else if (/\.(mp3|wav|m4a|aac|ogg)$/i.test(file)) {
-            detectedAudio = full;
-            return;
+            candidates.push(full);
           }
         }
       }
       findAudio(targetDir);
+
+      if (candidates.length > 0) {
+        // Prioritize full mix / master audio over raw voiceover
+        candidates.sort((a, b) => {
+          const nameA = path.basename(a).toLowerCase();
+          const nameB = path.basename(b).toLowerCase();
+          const score = (name) => {
+            if (name.includes('mix') || name.includes('master') || name.includes('full')) return 3;
+            if (name.includes('bgm') || name.includes('music')) return 2;
+            if (name.includes('voice') || name.includes('vo')) return 1;
+            return 0;
+          };
+          return score(nameB) - score(nameA);
+        });
+        detectedAudio = candidates[0];
+      }
     }
 
     // 3. Detect HTML / Canvas
@@ -538,6 +594,7 @@ app.post('/api/upload', upload.single('zipFile'), async (req, res) => {
         durationInSec: (detectedEndFrame / detectedFps).toFixed(1),
         detectedAudio: detectedAudio ? path.basename(detectedAudio) : null,
         detectedAudioPath: detectedAudio,
+        audioWarning: audioSynthesisWarning,
       });
     }
 
@@ -579,6 +636,7 @@ app.post('/api/upload', upload.single('zipFile'), async (req, res) => {
       entryPoint,
       detectedAudio: detectedAudio ? path.basename(detectedAudio) : null,
       detectedAudioPath: detectedAudio,
+      audioWarning: audioSynthesisWarning,
       compositions: comps.map(c => ({
         id: c.id,
         durationInFrames: c.durationInFrames,
